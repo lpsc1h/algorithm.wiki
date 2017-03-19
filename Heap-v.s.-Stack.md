@@ -10,7 +10,10 @@ Another feature of the stack to keep in mind, is that there is a limit (varies w
 
 To summarize the stack:
 
-the stack grows and shrinks as functions push and pop local variables
-there is no need to manage the memory yourself, variables are allocated and freed automatically
-the stack has size limits
-stack variables only exist while the function that created them, is running
+    the stack grows and shrinks as functions push and pop local variables
+
+    there is no need to manage the memory yourself, variables are allocated and freed automatically
+
+    the stack has size limits
+
+    stack variables only exist while the function that created them, is running
