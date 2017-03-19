@@ -26,6 +26,8 @@ Unlike the stack, the heap does not have size restrictions on variable size (apa
 
 Unlike the stack, variables created on the heap are accessible by any function, anywhere in your program. **Heap variables are essentially global in scope**.
 
+Java Heap space is used by java runtime to allocate memory to Objects and JRE classes. Whenever we create any object, it’s always created in the Heap space. Garbage Collection runs on the heap memory to free the memory used by objects that doesn’t have any reference. Any object created in the heap space has global access and can be referenced from anywhere of the application.
+
 # 3. Stack vs Heap Pros and Cons
 
 ## Stack
@@ -45,3 +47,23 @@ Unlike the stack, variables created on the heap are accessible by any function, 
    - no guaranteed efficient use of space, memory may become fragmented over time as blocks of memory are allocated, then freed
    - you must manage memory (you're in charge of allocating and freeing variables)
    - variables can be resized using realloc()
+
+# Example:
+
+    package com.journaldev.test;
+
+    public class Memory {
+
+	    public static void main(String[] args) { // Line 1
+		int i=1; // Line 2
+		Object obj = new Object(); // Line 3
+		Memory mem = new Memory(); // Line 4
+		mem.foo(obj); // Line 5
+	    } // Line 9
+
+	    private void foo(Object param) { // Line 6
+		String str = param.toString(); //// Line 7
+		System.out.println(str);
+	    } // Line 8
+
+    }
