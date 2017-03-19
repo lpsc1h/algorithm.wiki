@@ -50,7 +50,7 @@ Java Heap space is used by java runtime to allocate memory to Objects and JRE cl
    - you must manage memory (you're in charge of allocating and freeing variables)
    - variables can be resized using realloc()
 
-another summary:
+### another summary:
 
 Heap memory is used by all the parts of the application whereas stack memory is used only by one thread of execution.
 
