@@ -8,6 +8,6 @@
 
 # 5. BST_TREE_SUCCESSOR
 
-    1. definition of successor: if every node in a tree is distinct, for a node X, its successor is the smallest node whose key is greater than x.key.
+1. definition of successor: if every node in a tree is distinct, for a node X, its successor is the smallest node whose key is greater than x.key.
 
 # 6. BST_TREE_PREDECESSOR
