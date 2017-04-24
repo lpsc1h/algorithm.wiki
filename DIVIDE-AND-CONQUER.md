@@ -62,7 +62,8 @@ MERGE-SORT(A,p,r): if p>=r, the subarray has at most one element and is therefor
     3.   MERGE-SORT(A,p,q)
     4.   MERGE-SORT(A,q+1,r) 
     5.   MERGE(A,p,q,r)
-    // complexity: O(lgn)
+    // MERGE-SORT() complexity: O(lgn)
+    // the overall complexity: O(nlgn)
 
 
 
