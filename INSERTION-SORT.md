@@ -6,6 +6,8 @@ problem to solve:
 
 ### 1. this is efficient for sorting a small number of elements---> analogy to sort a hand of play-cards.
 
+complexity: O(n^2)
+
 ### 2. pseudocode:
 
 The algorithm sorts the input numbers **in place**: it rearranges the numbers **within** the array A, with at most a constant number of them stored outside the array at any time. The input array A contains the sorted output sequence when the INSERTION-SORT procedure is finished.
