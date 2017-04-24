@@ -22,9 +22,12 @@ the key operation of **merge-sort** is merging of the two sorted subsequences in
 
 the merge procedure is analogy to card-playing: suppose we have two piles of cards face up on a table; each pile is sorted (i.e. two sorted subsequences), with the smallest cards on the top. we wish to merge the two piles into a single sorted pile, which is to be face down on the table. the basic step consists of choosing the smaller of the two cards on the top of the face-up piles, removing it from its pile, and placing this card face down onto the output pile. this step is repeated until one pile is empty, at which time we just take the remaining input pile and place it face down onto the output pile. the whole merge step takes **theta(n)** time where n=r-p+1.
 
+**part 1**
+
 MERGE(A,p,q,r), where A is an array and p, q, and r are indices into the array such that p <= q < r. The procedure assumes that the subarrays A[p..q] and A[q+1..r] are in sorted order. It **merges** them to form a single sorted subarray that replaces the current subarray A[p..r].
 
-    MERGE(A,p,q,r)
+    **MERGE(A,p,q,r)**
+
     1. n1=q-p+1   //length of subarray1
     2. n2=r-q     //length of subarray2
     3. let L[0..n1] and R[0..n2] be two new arrays
@@ -44,8 +47,22 @@ MERGE(A,p,q,r), where A is an array and p, q, and r are indices into the array s
     15.    i=i+1
     16. else A[k]=R[j]
     17.    j=j+1    
-    
-    
+    // two sentinel cards added to avoid having to check whether either pile is empty in each basic step.
+    // loop invariant is maintained
+    // complexity: O(n)
+
+**part 2**
+
+MERGE-SORT(A,p,r): if p>=r, the subarray has at most one element and is therefore already sorted; otherwise, the divide step simply computes an index q that patitions A[p..r] into two subarrays: A[p..q] and A[p+1..r] with [n/2] elements in each array.
+
+    **MERGE-SORT(A,p,r)**
+
+    1. if p<r
+    2.   q=[(p+r)/2]
+    3.   MERGE-SORT(A,p,q)
+    4.   MERGE-SORT(A,q+1,r) 
+    5.   MERGE(A,p,q,r)
+    // complexity: O(lgn)
 
 
 
