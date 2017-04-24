@@ -26,8 +26,7 @@ the merge procedure is analogy to card-playing: suppose we have two piles of car
 
 MERGE(A,p,q,r), where A is an array and p, q, and r are indices into the array such that p <= q < r. The procedure assumes that the subarrays A[p..q] and A[q+1..r] are in sorted order. It **merges** them to form a single sorted subarray that replaces the current subarray A[p..r].
 
-    **MERGE(A,p,q,r)**
-
+    MERGE(A,p,q,r)
     1. n1=q-p+1   //length of subarray1
     2. n2=r-q     //length of subarray2
     3. let L[0..n1] and R[0..n2] be two new arrays
@@ -55,8 +54,7 @@ MERGE(A,p,q,r), where A is an array and p, q, and r are indices into the array s
 
 MERGE-SORT(A,p,r): if p>=r, the subarray has at most one element and is therefore already sorted; otherwise, the divide step simply computes an index q that patitions A[p..r] into two subarrays: A[p..q] and A[p+1..r] with [n/2] elements in each array.
 
-    **MERGE-SORT(A,p,r)**
-
+    MERGE-SORT(A,p,r)
     1. if p<r
     2.   q=[(p+r)/2]
     3.   MERGE-SORT(A,p,q)
