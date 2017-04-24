@@ -16,3 +16,4 @@ The algorithm sorts the input numbers **in place**: it rearranges the numbers **
      4.     A[j+1]=A[j]
      5.     j--
      6.   A[j+1]=key
+     // line 2-6: insert A[i] into the sorted sequence A[0,1,...,j]
