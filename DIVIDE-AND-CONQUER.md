@@ -63,7 +63,17 @@ MERGE-SORT(A,p,r): if p>=r, the subarray has at most one element and is therefor
     // MERGE-SORT() divide-complexity: O(lgn)
     // the overall MERGE-SORT() complexity: O(nlgn)
 
+### BINARY-SEARCH
 
+here give a simple example of the binary-search; given a sorted array (for example, an array returned from MERGE-SORT) and a value x, return the index in the array if an element with the same value as x.
+
+      BS(A,left,right,x)
+      if left >= right return -1 //array index starting from 0
+      mid = [(left+right)/2]
+      if (A(mid)==x) return mid
+      else if(A(mid)>x) return BS(A,left,mid,x)
+           else return BS(A,mid+1,right,x)
+      // complexity: O(lgn)
 
 
 
