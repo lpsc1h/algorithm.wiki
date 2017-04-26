@@ -51,4 +51,6 @@ then we can compare these THREE subarrays and find the largest one within A[low.
     7. if (right_sum>right_sum && right_sum>cross_sum)  return (right_low,right_high,right_sum)
     8. if (cross_sum>right_sum && cross_sum>left_sum)   return (cross_low,cross_high,cross_sum)
 
+    overall complexity: O(nlgn)
+
   
