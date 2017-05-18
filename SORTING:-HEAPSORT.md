@@ -1,5 +1,21 @@
 ## BASIC OPERATION:
 
+### 0. basic
+    // find the parent of element indexed as i in the heap:
+       parent(i){
+          return (i/2);
+       }
+
+// find the left element of element indexed as i in the heap:
+       left(i){
+          return (i*2); //return (i<<1) 
+       }
+
+// find the right element of element indexed as i in the heap:
+       right(i){
+          return (i*2+1); //return (i<<1+1)
+       }
+
 ### 1. FIND_MAX or FIND_MIN
 
 ### 2. INSERT
