@@ -74,6 +74,7 @@ here give a simple example of the binary-search; given a sorted array (for examp
       else if(A(mid)>x) return BS(A,left,mid,x)
            else return BS(A,mid+1,right,x)
       // complexity: O(lgn)
+      // this has the similar operation as ADC in analog design
 
 
 
