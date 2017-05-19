@@ -71,7 +71,7 @@ EXTRACT-MAX/MIN(S) removes and returns the element of S with the largest key. Fo
 
      the running time depends on the height of the heap, so the complexity is O(lgn)
 
-### 3. INSERT
+### 4. INSERT
 
 this is to insert an element **"key"** into the set of **S**: INSERT(S,key).
 
@@ -81,13 +81,14 @@ this is to insert an element **"key"** into the set of **S**: INSERT(S,key).
       3  Heap_Increase_Key(A,A.heap_size,key)
       // Heapify (A,i) is to traverse from up to down; here Increase_key() is traversing back to the root.
 
-### 4. DELETE_MAX or DELETE_MIN
+### 5. DELETE_MAX or DELETE_MIN
 
 this is very similar to EXTRACT_MAX or EXTRACT_MIN but, instead of return the MAX/MIN, here the MAX and MIN is discarded, and the rest of (adjusted) Heap is returned.
 
-### 5. REPLACE
+### 6. REPLACE
 
 this is very similar to INCREASE_KEY(), but instead of increasing the key of the element, here the element is replaced by the new value.
+
      Heap_REPLACE(A,i,key)
      1  A[i]=key
      2  while i>1 and A[parent(i)]<A[i]
