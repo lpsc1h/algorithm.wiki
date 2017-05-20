@@ -44,4 +44,28 @@ one of the key step in QuickSort() is to find a pivot **q**, so the array A[p...
 the worst case behavior for quicksort occurs when the partitioning routine produces one subproblem with (n-1) elements and one with 0 elements. In this case, the complexity is in order of n^2. thus, if the partitioning is maximally unbalanced at every recursive level of the algorithm, the running time is in order of n^2. therefore the worst case running time of quicksort if no better than that of INSERTION_SORT().
 
 the base case behavior happens when the partitioning makes evenly spit for every recursion. the complexity for this case is in order of nlgn. by equally balancing the two sides of the partition at every level of the recusion, we get an asymptotically faster algorithm.
+
+however, it turns out the worst and best case are both have the overall complexity nlgn. for a bad case that split the array into (n-1) and 0, the complexity of (n-1) is actually absorbed into n, and resulting split is similar with the good one, but of course, this still has a larger constant hidden by the O-notation.
+
+## Randomized version of QUICKSORT()
+
+many people regard the resulting randomized version of quicksort as the sorting algorithm of choice for large enough inputs.
+
+Random sampling: instead of always using A[r] as the pivot, we will select a randomly chosen element from the subarray A[p..r], because of this, we expect the split of the input array to be reasonably well balanced on average.
+
+      // the basic idea will still be the same as QUICKSORT(), but one randomizing method is added before the actual partitioning to get the pivot i.
+
+      RANDOMIZED-PARTITION(A,p,r)
+      1  i = RANDOM(p,r)  //i is randomly picked between p...r
+      2  exchange A[i] and A[r]
+      3  return PARTITION(A,p,r)
+
+      RANDOMIZED-QUICKSORT(A,p,r)
+      1 if p<r
+      2    q=RANDOMIZED-PARTITION(A,p,r)
+      3    RANDOMIZED-QUICKSORT(A,p,q-1)
+      4    RANDOMIZED-QUICKSORT(A,q+1,r)
+
+      the overall complexity is O(nlgn).
+
      
