@@ -1,3 +1,5 @@
+quicksort is a comparison sorting
+
 ## BACKGROUND
 
 The **quicksort** algorithm has a worst-case running time of O(n^2) on an input array of n numbers. Despite this slow worst-case running time, quicksort is often the best practical choice for sorting because it is remarkably efficient on the average: its expected running time is O(nlgn), and the constant factors hidden in the O(nlgn)
