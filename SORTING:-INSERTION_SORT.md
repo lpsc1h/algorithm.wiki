@@ -1,3 +1,5 @@
+the insertion_sort is a comparison sorting
+
 problem to solve:
 
 **input:** a sequence of n numbers <a1,a2,...,an>
