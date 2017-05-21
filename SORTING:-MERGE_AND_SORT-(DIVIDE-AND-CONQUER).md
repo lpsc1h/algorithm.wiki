@@ -1,3 +1,5 @@
+merge_and_sort is a comparison sorting.
+
 A **recursive [递归的]** algorithm: structure to solve a given problem, they call themselves recursively one or more times to deal with closely related subproblems. A recursive algorithm typically follow a **divide-and-conquer** approach.
 
 ### 1. DIVIDE-AND-CONQUER:
