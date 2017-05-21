@@ -1,5 +1,7 @@
 ## BASIC OPERATION:
 
+the heapsort is a comparison sorting! 
+
 ### 0. basic
     // find the parent of element indexed as i in the heap:
        parent(i){
