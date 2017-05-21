@@ -48,10 +48,12 @@ Counting sort determines, for each input elements x, how many elements are less 
        5   C[A[i]]=C[A[i]]+1  // now each value stored in C[A[j]] (remember: index of C is A[j]) stands for how 
                               // many times a value in A repeats.
        6 for i=1 to k
-       7   C[i]=C[i]+C[i-1]   // find the absolute position of each element in A
+       7   C[i]=C[i]+C[i-1]   // find the absolute position of each element in (sorted) A
        8 for j=A.length downto 1
        9   B[C[A[j]]]=A[j]
        10  C[A[j]]=C[A[j]]-1
+  
+       the complexity is: O(n)
 
 
 
