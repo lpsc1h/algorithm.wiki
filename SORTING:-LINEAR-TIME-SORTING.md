@@ -98,6 +98,10 @@ What if we make value of b larger? What should be the value of b to make the tim
 Is Radix Sort preferable to Comparison based sorting algorithms like Quick-Sort?
 If we have log2n bits for every digit, the running time of Radix appears to be better than Quick Sort for a wide range of input numbers. The constant factors hidden in asymptotic notation are higher for Radix Sort and Quick-Sort uses hardware caches more effectively. Also, Radix sort uses counting sort as a subroutine and counting sort takes extra space to sort numbers.
 
+      RADIX-SORT(A,d)
+      1 for i=1 to d
+      2   use a stable sorting method to sort A on digit i 
+      3 // a stable method here: counting sorting
 
 
 
