@@ -78,7 +78,7 @@ for each digit (varying from LSB to MSB) in the array A, sorting input array usi
       
       (Counting) Sorting by least significant digit (1s place) gives: 
 
-      17**0**, 9**0**, 80**2**, **2**, 2**4**, 4**5**, 7**5**, 6**6**
+      170, 90, 802, 2, 24, 44, 75, 66
 
       (Counting) Sorting by next digit (10s place) gives: 
 
