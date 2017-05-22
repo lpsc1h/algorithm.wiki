@@ -103,5 +103,7 @@ If we have log2n bits for every digit, the running time of Radix appears to be b
       2   use a stable sorting method to sort A on digit i 
       3 // a stable method here: counting sorting
 
+#### Lemma: 
 
+given n d-digit numbers in which each digit can take upto k values (i.e. the base is k), Radix-Sort correctly sorts these numbers in ø(d*(n+k)) order if the stable sort it uses takes ø(n+k) time.
 
