@@ -15,7 +15,8 @@ we divide the array into two halves, and search the max-subarray in left (a) and
 then we can compare these THREE subarrays and find the largest one within A[low...high].
 
 #### 1.3 **algorithm**
-    the first one is FIND_MAX_CROSSING_SUBARRAY(A,LOW,MID,HIGH)
+     //the first one is FIND_MAX_CROSSING_SUBARRAY(A,LOW,MID,HIGH)
+     //the is the base method to be recursively called until the length of the subarray reaches 1 
 
      FIND_MAX_CROSSING_SUBARRAY(A,LOW,MID,HIGH)
      1. left_sum = -Infinite
