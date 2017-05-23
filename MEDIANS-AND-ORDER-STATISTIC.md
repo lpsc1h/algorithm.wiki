@@ -52,6 +52,20 @@ setup the initial values: if n is odd, we set both min and max to the value of t
 
 ## Selection in expected linear time: using DIVIDE-AND-CONQUER
 
+   this is to solve the problem of dong a general selection of the i'th smallest element from a set A.  the RAMDOMIZED-SELECT() here works on one side of the partition, hence the running time is O(n). 
+   
+        RANDOMIZED-SELECT(A,p,r,i)
+        1 if p==r
+        2    return A[p]
+        3 q=RANDOMIZED-PARTITION(A,p,r)   //find the pivot (randomized)
+        4 k=q-p+1    // the order of the pivot
+        5 if i==k    // the pivot is the anwser: i'th smallest value
+        6    return A[q]
+        7 else if i<k
+        8    return RANDOMIZED-SELECT(A,p,q-1,i)
+        9 else return RANDOMIZED-SELECT(A,q+1,r,i-k)
+        worst case run time: O(n^2); the expected run time: O(n).
+
 
 
 
