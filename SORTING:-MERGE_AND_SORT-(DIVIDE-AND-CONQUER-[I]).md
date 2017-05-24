@@ -15,7 +15,7 @@ The divide-and-conquer paradigm involves three steps:
 
 the **merge-sort** algorithm closely follow the **divide-and-conquer** paradigm:
   - **divide:** divide the n-element sequence to be sorted into two subsequence of [n/2] elements each.
-  - **conquer:** sort the two subsequences *recursively** using **merge-sort**
+  - **conquer:** sort the two subsequences *recursively* using **merge-sort**
   - **combine:** merge the two sorted subsequences to produce the sorted answer
 
 the recursion "bottoms out" when the recursed subsequence to be sorted has length 1.
