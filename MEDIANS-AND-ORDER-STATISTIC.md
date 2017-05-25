@@ -66,6 +66,20 @@ setup the initial values: if n is odd, we set both min and max to the value of t
         9 else return RANDOMIZED-SELECT(A,q+1,r,i-k)
         worst case run time: O(n^2); the expected run time: O(n).
 
+## Selection in worst-case linear time: SELECTION()
+
+to make the running time of the selection algorithm to O(n), we need find a way to guarantee a good split upon partitioning the array. ideally the pivot should be [n/2].
+
+the concept here is to find the median out of an array of medians, which are extracted from the input set A.
+
+      1. divide the *n* elements of the input array A into [n/5] groups with each group 5 elements (except the at most one group made up of the remaining n mod 5 elements).
+      2. find the medians of all the [n/5] groups by using insertion-sorting on each group, and then picking the median from the sorted list of group elements.
+      3. use SELECT() recursively to find the median x of the [n/5] medians found in step 2. (if there are an even number of medians, x is the lower median).
+      4. partition the input array around the median of the-medians x using the modified version of PARTITION(). let k be one more than the number of elements on the low side of the partition, so that x is the k'th smallest element and there are n-k elements on the high side of the partition.
+      5. if i==k, then return x, otherwise, use SELECT() recursively to find the i'th smallest element on the low side if i<k, or (i-k)'th smallest element on the high side if i>k.
+
+      there are at least 3*([n/5]/2-2)>=3n/10-6 at the left/right side of the median x. so the worst case is, in step 5, SELECT() is recursively called on at most 7n/10+6 elements. overall, the worst case run time is O(n).
+
 
 
 
