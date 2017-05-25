@@ -1,6 +1,7 @@
 ## STACK and QUEUES
 
 **STACK**: last-in, first-out (LIFO)
+
 **QUEUES**: first-in, first-out (FIFO)
 
 ### Stacks
