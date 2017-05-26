@@ -105,7 +105,17 @@ CAUTION: the gain from using sentinels within the loops is usually a matter of c
 
 we should use sentinels judiciously. when there are many small lists, the extra storage used by their sentinels can represent the significant wasted memory. 
 
+## Implementing pointers and objects
 
+there two ways to implement the objects and pointers:
+
+1. homogeneous way: three arrays used. the array *key* holds the values of the key currently in the dynamic set, and the pointers reside in the array *next* and *prev*. for a given array index x, the array entries *key*[x], *next*[x], and *prev*[x] represent an object in the linked list. under this interpretation, a pointer x is simply a common index into the *key*, *next*, and *prev* arrays.
+
+A variable L holds the index of the head of the list.
+
+2. heterogeneous: only one array used. (in many programming languages, an object occupies a contiguous set of locations in the computer memory). An object occupies a contiguous subarray A[j..k], each attribute of the object corresponds to an offset in the range from 0 to k-i; and a pointer to the object is the index j. to read the value of *i.prev*, given a pointer *i*, we add the value *i* of the pointer to the offset 2, thus reading A[i+2].
+
+the first way is preferred since most of the data structures are homogeneous.
 
 
 
