@@ -10,7 +10,7 @@
 
  in Java, there are more methods implemented, and we can just call the methods to do the operations:
    
-       https://docs.oracle.com/javase/7/docs/api/java/util/Stack.html
+ https://docs.oracle.com/javase/7/docs/api/java/util/Stack.html
 
 
       STACK-EMPTY(S)
@@ -36,8 +36,8 @@
    we "wrap around" the elements in the sense that location 1 immediately follows location n in a circular order. so when Q.head=Q.tail, the queue is empty; when Q.head=Q.tail+1, the queue is full.
 
  in Java, there are more methods implemented, and we can just call the methods to do the operations:
-   
-       https://docs.oracle.com/javase/7/docs/api/java/util/Queue.html
+
+ https://docs.oracle.com/javase/7/docs/api/java/util/Queue.html
 
 
       ENQUEUE(Q,x)
@@ -53,9 +53,69 @@
       4  else Q.head=Q.head+1
       5  return x
 
-    in Java, there are more methods implemented, and we can just call the methods to do the operations:
-   
-       https://docs.oracle.com/javase/7/docs/api/java/util/Queue.html
+### LINKEDLIST
+
+https://docs.oracle.com/javase/7/docs/api/java/util/LinkedList.html
+
+doubly-linkedlist: consisted of attribute **key** and two pointer values: **next** and **prev**. for a doubly-linkedlist A, if A.prev=NIL --> A is the head of the list; if A.next=NIL --> A is the end of the list; if A.head=NIL --> A is empty. A **sorted** link is link sorted based on the **key** values. 
+
+Circular list: in a circular list, the *prev* pointer of the head of the list points to the tail, and the *next* pointer of the tail of the list points to the head.
+
+#### searching a linked list: the searching starts from the head of the list
+
+     LIST-SEARCH(L,k)
+     1   x = L.head
+     2   while x != NIL and x.key != k
+     3      x =x.next
+     4   return x
+
+#### inserting into a linked list: inserting an element into the front of the linked list
+
+     LIST-INSERT(L,x)
+     1   x.next = L.head
+     2   if L.head != NIL  // the list is not empty
+     3      L.head.prev = x
+     4   L.head = x
+     5   x.prev = NIL
+
+#### deleting from a linked list: removing an element from a linked list L; this is essentially changing the pointers so the x.prev.next is pointing to x.next; and x.next.prev is pointing to x.prev.
+
+     LIST-DELETE (L,x)
+     1   if x.prev != NIL
+     2      x.prev.next = x.next
+     3   else L.head = x.next   // if L.head is deleted
+     4   if x.next != NIL       // if not the last element
+     5      x.next.prev = x.prev
+
+##### sentinels: in the previous examples, L.head.prev.next (remember: L.head.prev=NIL) is meaningless and also L.tail.next.prev (remember: L.tail.next=NIL) is meaningless. here, in order to make the above meaningful, a NIL (or dummy) linkedlist element is defined to simply the boundary conditions. this sentinel turns a regular doubly linkedlist into a circular linkedlist. ** the attribute L.nil.next points to the head of the list, and L.nil.prev points to the tail; both the *next* attribute of the tail and the *prev* attribute of the head point to NIL.
+
+     LIST-SEARCH'(L.k)
+     1   x=L.NIL.next
+     2   while x!=L.nil and x.key != k
+     3       x = x.next
+     4   return x
+
+     LIST-INSERT'(L,x)   // --> the L.head attribute is removed and replaced by L.nil.next
+     1   x.next = L.nil.next
+     3   L.nil.next.prev = x
+     4   L.nil.next = x
+     5   x.prev = L.NIL
+
+CAUTION: the gain from using sentinels within the loops is usually a matter of clarity of code rather than speed. the linked list code becomes simpler when we use sentinels, but we save only O(1) time in the LIST-INSERT' and LIST-DELETE' procedures. in other situations, however, the use of sentinels helps to tighten the code in a loop, thus reducing the coefficient of, say n or n^2 in the running time.
+
+we should use sentinels judiciously. when there are many small lists, the extra storage used by their sentinels can represent the significant wasted memory. 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
