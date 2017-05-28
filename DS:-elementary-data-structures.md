@@ -87,7 +87,7 @@ Circular list: in a circular list, the *prev* pointer of the head of the list po
      4   if x.next != NIL       // if not the last element
      5      x.next.prev = x.prev
 
-##### sentinels: in the previous examples, L.head.prev.next (remember: L.head.prev=NIL) is meaningless and also L.tail.next.prev (remember: L.tail.next=NIL) is meaningless. here, in order to make the above meaningful, a NIL (or dummy) linkedlist element is defined to simply the boundary conditions. this sentinel turns a regular doubly linkedlist into a circular linkedlist. ** the attribute L.nil.next points to the head of the list, and L.nil.prev points to the tail; both the *next* attribute of the tail and the *prev* attribute of the head point to NIL.
+#### sentinels: in the previous examples, L.head.prev.next (remember: L.head.prev=NIL) is meaningless and also L.tail.next.prev (remember: L.tail.next=NIL) is meaningless. here, in order to make the above meaningful, a NIL (or dummy) linkedlist element is defined to simply the boundary conditions. this sentinel turns a regular doubly linkedlist into a circular linkedlist. ** the attribute L.nil.next points to the head of the list, and L.nil.prev points to the tail; both the *next* attribute of the tail and the *prev* attribute of the head point to NIL.
 
      LIST-SEARCH'(L.k)
      1   x=L.NIL.next
