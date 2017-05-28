@@ -117,17 +117,22 @@ A variable L holds the index of the head of the list.
 
 the first way is preferred since most of the data structures are homogeneous.
 
+## Allocating and freeing objects
+
+   using the multi-array representation for the dynamic set containing n<=m elements; and the remaining m-n objects are *free*, the free objects are available to represent elements inserted into the dynamic set in the future.
+
+   we keep the free objects in a singly linked list, which we call the **free list**. the free list uses only the *next* array, which stores the *next* pointers within the list. the head of the free list is held in the global variable free.
+   
+   the free list acts like a stack: the next object allocated is the last one freed. we can use a list implementation of the stack operation PUSH and POP to implement the procedures for allocating and freeing objects, respectively. we assume that the global variable *free* used in the following procedures points to the first element of the free list.
+
+     ALLOCATE-OBJECT()
+     1   if free == NIL
+     2     error "out of space"
+     3   else x = free
+     4        free = x.next
+     5        return x
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+     FREE-OBJECT(x)
+     1   x.next = free
+     2   free = x
