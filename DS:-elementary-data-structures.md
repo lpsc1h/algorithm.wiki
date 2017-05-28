@@ -136,3 +136,11 @@ the first way is preferred since most of the data structures are homogeneous.
      FREE-OBJECT(x)
      1   x.next = free
      2   free = x
+
+# Representing rooted trees
+
+  Heap ---> what's the property of a heap tree?  Max_Heap and Min_Heap
+
+  ### Binary Tree
+  
+  A binary tree have the following attributes: p, left, right to store pointers to the parent, left/right child of each node in the binary tree T. if x.p=NIL, then x is the root. if a node has no left/right child, then x.left/x.right = NIL. the root of the entire tree T is pointed to by the attribute T.root. if T.root=NIL, then the tree is empty.
