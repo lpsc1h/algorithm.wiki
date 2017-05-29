@@ -64,16 +64,110 @@ worst case: all n elements are hashed into one slot, creating a list of length n
 
 average-case: depending on how the hash function *h* distributes the set of keys to be stored among the *m* slots. assume any given element is equally likely to hash into any of the m slots (**simple uniform hashing**), then the expected length of the linked list is **E[n_j]=a=n/m**, j=0,1..,m-1.
 
-** theorem 1 **
+**theorem 1**
 
 in a hash table in which collisions are resolved by chaining, an unsuccessful search takes average-case time ø(1+a), under the assumption of simple uniform hashing.
 
-** theorem 2 **
+**theorem 2**
 
 in a hash table in which collisions are revolved by chaining, a successful search takes average-case time ø(1+a), under the assumption of simple uniform hashing.
 
 if the number of hash-table slots is at least proportional to the number of elements in the table, we have n=O(m) and consequently, a=n/m=O(m)/m=O(1). thus, searching takes constant time on average, since insertion takes O(1) worst-case time and deletion takes O(1) worst-case time when the lists are doubly linked, we can support all dictionary operations in O(1) time on average.
  
+### Hash Functions
+
+three schemes: division, multiplication, and universal hashing (using randomization)
+
+A good hash function should: make each key equally likely to hash to any of the m slots, independently of where any other key has hashed to.
+
+example: if we know that the keys are random real numbers k independently and uniformly distributed in the range 0<=k<=1, then the hash function can be: h(k)=[km]
+
+** division**: this is a heuristic technique, and computing the hash value as the remainder when the key is divided by a special **prime number**, assuming we choose a prime number that is unrelated to any patterns in the distribution of keys.
+
+if we note that some applications of hash functions might require stronger properties than are provided by simple uniform hashing, then **universal hashing** provides the desired properties.
+
+#### interpreting keys as natural numbers
+
+most of the hash functions assume that the universe of keys is the set N={0,1,2...} of natural numbers. thus, if the keys are not natural numbers, we find a way to interpret them as natural numbers. (for example: the character string can be interpreted as decimal integers in the ASCII character set.)
+
+#### the division method
+
+        hash function: 
+
+        h(k) = k mod m
+
+since a hash function requires only a single division, hashing by division is quite fast.
+
+when using division method, usually a certain values of m are avoided:
+
+ 1. m should NOT be a power of 2, since if m=2^p, then h(k) is just the p lowest-order bits of k, choosing m=2^p-1 when k is a character string interpreted in radix 2^p is a good choice.
+
+ 2. A prime number NOT too close to an exact power of 2 is often a good choice for m. for example: for n=2000 characters, and each character has 8 bits; if we do not mind examining an average of 3 elements (i.e. a=n/m=3) in an unsuccessful search, and so we allocate a hash table of size m= 701 (2000/3=667, choose the closest prime number, and not close to power of 2), h(k) = k mod 701.
+
+#### the multiplication method
+
+two steps are required:
+
+1). we multiply the key k by a constant A in the range 0<A<1, and extract the fractional part of k*A.
+ 
+2). then we multiply this value by m and take the floor of the result.
+
+      hash function: 
+      
+      h(k) = [ m * (k*A mod 1)]
+
+      where "k*A mod 1" means the fractional part of k*A, that is k*A-[k*A].
+
+the advantage of the multiplication method is that the value of m is not critical. we typically choose it to be a power of 2 (m=2^p for some integer p), since we can then easily implement the function on most computers as follows: suppose that the word size of the machine is w bits and that k fits into a single word (i.e. length of k is w bits), we restrict A to be a fraction of the forms s/2^w, where s is an integer in the range of 0<s<2^w. 
+
+       if we follow the above: k*A = (k*s)/2^w ---> calculate k*s, and the fractional part is the lower w-bit (remember division is a right-shift operation)
+
+we first multiply k by the w-bit integer s= A*2^w, this will result in a 2w-bit value: **r1*2^w + r0**; where r1 is the high-order word of the product and r0 is the low-order word of the product. remember we should use the fractional part of k*A, here in this form, the fractional parts are in r0. the desired p-bit hash value consists of the p MSB of r0.
+
+the above method works better with some values than others, the optimal choice depends on the characteristics of the data being hashed. a reasonably working well value is:
+     
+       A ~ (5^0.5-1)/2 = 0.61803399
+
+#### Universal Hashing
+
+An effective way to avoid collision is to choose the hash function randomly in a way that is independent of the keys that are actually going to be stored --> universal hashing.
+
+in the universal hashing, at the beginning of the execution we select the hash function at random from a carefully designed class of functions. because we randomly select the hash function, the algorithm can behave differently on each execution, even for the same input, guaranteeing good average performance for any input.
+
+Let H be a finite collection of hash functions that maps a given universe U of keys into the range {0,1,..,m-1}, such a collection is said to be universal if for each pair of distinct keys k,l belonging to U, the number of hash functions h belonging to H for which h(k)=h(l) is at most |H|/m. in other words, with a hash function randomly chosen from H, the chance of a collision between distinct keys k and l is no more than the chance 1/m of a collision if h(k) and h(l) were randomly and independently chosen from the set {0,1..,m-1}.
+
+if n_k denote the length of list T[k]; suppose that a hash function h is chosen randomly from a universal collection of hash functions and has been used to hash n keys into a table T of size m, using chaining to resolve collisions. if key k is not in the table, then the expected length E[n_h(k)] of the list that key k hashes to is at most the load factor a=n/m. if key k is in the table, then the expected length E[n_h(k)] of the list containing key k is at most 1+a.
+
+**using universal hashing and collision resolution by chaining in an initially empty table with m slots, it takes expected time ø(n) to handle any sequence of n INSERT, SEARCH, and DELETE operations containing O(m) INSERT operations.**
+
+#### designing a universal class of hash functions
+
+based on number theory!
+
+choosing a prime number P large enough so that every possible key k is in the range 0 to P-1, inclusive. Let Z1 denote the set {0,1,..,p-1}, and let Z2 denote the set {1,2,..,p-1}, since we assume that the size of the universe of keys is greater than the number of slots in the hash table, we have p > m.
+
+define the hash function h_ab with any a from Z2, any b from Z1 using a linear transformation followed by reductions modulo p and then modulo m:
+ 
+       h_ab(k)= ((ak+b) mod p) mod m
+
+then the family of all such hash functions is:
+
+       H_pm = { h_ab : a from Z2, and b from Z1}
+
+each hash function h_ab maps to Z1 to Zm. since we have p-1 choices for a and p choices for b, the collection H_pm contains p(p-1) hash functions, and H_pm is universal.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
