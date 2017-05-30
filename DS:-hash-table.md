@@ -164,15 +164,55 @@ in open addressing, all elements occupy the hash table itself, that is, each tab
 
 basically open addressing is trying to avoid pointers altogether. the extra memory freed by not storing pointers provides the hash table with a larger number of slots for the same amount of memory, potentially yielding fewer collisions and faster retrieval.
 
-to perform insertion using open address, we successively examine, or probe, the hash table until we find an empty slot in which to put the key. instead of being fixed in the order 0,1..m-1 which requires ø(n) search time, the sequence positions probed depends on the key being inserted. to determine which slots to probe, we extend the hash function to include the probe number (starting from 0) as a second input:
+**to perform insertion using open address, we successively examine, or probe, the hash table until we find an empty slot in which to put the key**. instead of being fixed in the order 0,1..m-1 which requires ø(n) search time, the sequence positions probed depends on the key being inserted. to determine which slots to probe, we extend the hash function to include the probe number (starting from 0) as a second input, thus the hash function becomes:
 
-       hash function: h: U x {0,1,...,m-1} --> {0,1,...,m-1}
+        h: U x {0,1,...,m-1} --> {0,1,...,m-1}
 
 with open addressing, the requirement for probe sequence for every key k:
 
       < h(k,0), h(k,1), h(k,2),..., h(k,m-1)>
 
-be a permutation of {0,1,...,m-1} so that every hash-table position is eventually considered as a slot for a new key as the table fills up.
+be a permutation of {0,1,...,m-1}, so that every hash-table position is eventually considered as a slot for a new key as the table fills up.
+
+
+       HASH-INSERT(T,k)
+       1   i=0
+       2   repeat:
+       3       j=h(k,i)
+       4       if T[j] == NIL   //if the slot is empty, insert key k to there
+       5          T[j]=k
+       6          return j
+       7       else i=i+1
+       8   until i==m
+       9   error: hash table overflow  //if all the m slots are occupied, then key k cannot be inserted
+
+       HASH-SEARCH(T,k)
+       1   i=0
+       2   repeat:
+       3      j=h(k,i)
+       4      if T[j]==k
+       5         return j
+       6      i=i+1
+       7   until T[j]==NIL or i==m
+       8   return NIL
+
+deleting from an open-address hash table is difficult. when we delete a key from slot i, we cannot simply mark that slot as empty by storing NIL in it. if we did, we might be unable to retrieve any key k during whose insertion we had probed slot i and found it occupied. to solve this, we can mark the slot, and store in it the special value DELETED instead of NIL, we would then modify the procedure HASH-INSERT to treat such a slot as if it were empty so that we can insert a new key there. No need to modify HASH-SEARCH since it will pass over DELETED values while searching.When we use the special value DELETED, however, search times no longer depend on the load factor a, and for this reason chaining is more commonly selected as a collision resolution technique when keys
+must be deleted.
+
+**uniform hashing**: the probe sequence of each key is equally likely to be any of the m! permutations of <0,1,..,m-1>. 
+
+#### three common techniques to compute the probe sequences: linear probing, quadratic probing, double hashing
+
+#### Linear probing:
+
+given an auxiliary hash function h':U--> {0,1,...,m-1}, the linear probing does the following:
+ 
+      h(k,i)=(h'(k)+i) mod m  ,for i=0,1,...,m-1
+
+because the initial probe determines the entire probe sequence, there are only m distinct probe sequences.
+
+issue on linear probing: primary clustering. long runs of occupied slots build up, increasing the average search time. clusters arises because an empty slot preceded by i full slots gets filled next with probability (i+1)/m.
+
 
 
 
