@@ -82,7 +82,7 @@ A good hash function should: make each key equally likely to hash to any of the 
 
 example: if we know that the keys are random real numbers k independently and uniformly distributed in the range 0<=k<=1, then the hash function can be: h(k)=[km]
 
-** division**: this is a heuristic technique, and computing the hash value as the remainder when the key is divided by a special **prime number**, assuming we choose a prime number that is unrelated to any patterns in the distribution of keys.
+**division**: this is a heuristic technique, and computing the hash value as the remainder when the key is divided by a special **prime number**, assuming we choose a prime number that is unrelated to any patterns in the distribution of keys.
 
 if we note that some applications of hash functions might require stronger properties than are provided by simple uniform hashing, then **universal hashing** provides the desired properties.
 
@@ -120,7 +120,9 @@ two steps are required:
 
 the advantage of the multiplication method is that the value of m is not critical. we typically choose it to be a power of 2 (m=2^p for some integer p), since we can then easily implement the function on most computers as follows: suppose that the word size of the machine is w bits and that k fits into a single word (i.e. length of k is w bits), we restrict A to be a fraction of the forms s/2^w, where s is an integer in the range of 0<s<2^w. 
 
-       if we follow the above: k*A = (k*s)/2^w ---> calculate k*s, and the fractional part is the lower w-bit (remember division is a right-shift operation)
+       if we follow the above: k*A = (k*s)/2^w ---> calculate k*s, and the 
+
+       fractional part is the lower w-bit (remember division is a right-shift operation)
 
 we first multiply k by the w-bit integer s= A*2^w, this will result in a 2w-bit value: **r1*2^w + r0**; where r1 is the high-order word of the product and r0 is the low-order word of the product. remember we should use the fractional part of k*A, here in this form, the fractional parts are in r0. the desired p-bit hash value consists of the p MSB of r0.
 
@@ -155,6 +157,23 @@ then the family of all such hash functions is:
        H_pm = { h_ab : a from Z2, and b from Z1}
 
 each hash function h_ab maps to Z1 to Zm. since we have p-1 choices for a and p choices for b, the collection H_pm contains p(p-1) hash functions, and H_pm is universal.
+
+# Open Addressing
+
+in open addressing, all elements occupy the hash table itself, that is, each table entry contains either an element of the dynamic set of NIL. when searching for an element, we systematically examine table slots until either we find the desired element or we have ascertained that the element is not in the table. No lists and no elements are stored outside the table, unlike chaining. thus, in open addressing, the hash table can "fill up" so that no further insertion can be made, one consequence is that, the load factor a can never exceed 1.
+
+basically open addressing is trying to avoid pointers altogether. the extra memory freed by not storing pointers provides the hash table with a larger number of slots for the same amount of memory, potentially yielding fewer collisions and faster retrieval.
+
+to perform insertion using open address, we successively examine, or probe, the hash table until we find an empty slot in which to put the key. instead of being fixed in the order 0,1..m-1 which requires ø(n) search time, the sequence positions probed depends on the key being inserted. to determine which slots to probe, we extend the hash function to include the probe number (starting from 0) as a second input:
+
+       hash function: h: U x {0,1,...,m-1} --> {0,1,...,m-1}
+
+with open addressing, the requirement for probe sequence for every key k:
+
+      < h(k,0), h(k,1), h(k,2),..., h(k,m-1)>
+
+be a permutation of {0,1,...,m-1} so that every hash-table position is eventually considered as a slot for a new key as the table fills up.
+
 
 
 
