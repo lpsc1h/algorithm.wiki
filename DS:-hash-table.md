@@ -213,6 +213,30 @@ because the initial probe determines the entire probe sequence, there are only m
 
 issue on linear probing: primary clustering. long runs of occupied slots build up, increasing the average search time. clusters arises because an empty slot preceded by i full slots gets filled next with probability (i+1)/m.
 
+# Hashing in Java
+
+## Class: HashMap
+
+check here: https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html
+
+HashMap is a collection class that is designed to store elements as key-value pairs. Maps provide a way of looking up one thing based on the value of another.
+
+HashSet and HashMap will be printed in no particular order. If the order of insertion is important in your application, you should use LinkeHashSet and/or LinkedHashMap classes. If you want to print dtata in sorted order, you should use TreeSet and or TreeMap classes
+
+## Class: HashSet
+
+check here: https://docs.oracle.com/javase/8/docs/api/java/util/HashSet.html
+
+HashSet is a regular set - all objects in a set are distinct. HashSet stores and retrieves elements by their content, which is internally converted into an integer by applying a hash function. Elements from a HashSet are retrieved using an Iterator. The order in which elements are returned depends on their hash codes.
+
+      The following are some of the HashSet methods:
+      set.add(key) -- adds the key to the set.
+      set.contains(key) -- returns true if the set has that key.
+      set.iterator() -- returns an iterator over the elements
+
+## Class: Hashtable<K,V>
+
+check here: https://docs.oracle.com/javase/8/docs/api/java/util/Hashtable.html
 
 
 
