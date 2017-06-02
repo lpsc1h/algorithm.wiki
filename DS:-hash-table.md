@@ -74,7 +74,7 @@ in a hash table in which collisions are revolved by chaining, a successful searc
 
 if the number of hash-table slots is at least proportional to the number of elements in the table, we have n=O(m) and consequently, a=n/m=O(m)/m=O(1). thus, searching takes constant time on average, since insertion takes O(1) worst-case time and deletion takes O(1) worst-case time when the lists are doubly linked, we can support all dictionary operations in O(1) time on average.
  
-### Hash Functions
+# Hash Functions
 
 three schemes: division, multiplication, and universal hashing (using randomization)
 
@@ -212,6 +212,33 @@ given an auxiliary hash function h':U--> {0,1,...,m-1}, the linear probing does 
 because the initial probe determines the entire probe sequence, there are only m distinct probe sequences.
 
 issue on linear probing: primary clustering. long runs of occupied slots build up, increasing the average search time. clusters arises because an empty slot preceded by i full slots gets filled next with probability (i+1)/m.
+
+#### quadratic probing
+
+hash function:
+
+        h(k,i)= (h'(k)+c1*i+C2*i^2) mod m
+
+h' is the aux hash function, and c1 and c2 are positive aux constants; this works much better to avoid clustering than linear probing, but to make full use of the hash table, the values of c1 and c2 and m are constrained. also if two keys have the same initial probe position, then their probe sequences are the same, since h(k1,0)=h(k2,0) implies h(k1,i)=h(k2,i). this leads to a problem called **secondary clustering**.
+
+#### double probing
+
+the double probing make the permutations have many of the characteristics of randomly chosen permutations:
+
+      h(k,i)= (h1(k)+i*h2(k)) mod m
+
+h1 and h2 are aux hash functions. the value h2(k) must be relatively prime to the hash-table size m for the entire hash table to be searched. a convenient way to ensure this condition is to let m be a power of 2 and to design h2 so that it always produces an odd number. another way is to let m be prime and to design h2 so that it always returns a positive integer less than m. for example:
+
+      h1(k)=k mod m
+      h2(k)=1+(k mod m')
+
+where m' is chosen slightly less than m, (say, m-1).
+
+### Analysis of open-addressing hashing
+
+1. given an open-address hash table with load factor a=n/m <1, the expected number of probes in an unsuccessful search is at most 1/(1-a), assuming uniform hashing.
+
+2. inserting an element into an open address hash table with load fact a requires at most 1/(1-a) probes on average, assuming uniform hashing.
 
 # Hashing in Java
 
