@@ -4,13 +4,13 @@
 
   A hash table generalizes the simpler notion of an ordinary array. **directly addressing** into an ordinary array makes effective use of our ability to examine an arbitrary position in an array in O(1) time.
   
-  when the number of keys actually stored is small relative to the total number of possible keys, has tables become an effective alternative to directly addressing an array, since a has table typically uses an array of size proportional to the number of keys actually stored. instead of using the key as an array index directly, the array index is **computed** from the key (through a hash function).
+  when the number of keys actually stored is small relative to the total number of possible keys, hash tables become an effective alternative to directly addressing an array, since a hash table typically uses an array of size proportional to the number of keys actually stored. instead of using the key as an array index directly, the array index is **computed** from the key (through a hash function).
 
 # Direct-Address Tables
 
 direct addressing is a simple technique that works well when the universe U of keys is reasonably small, and we shall assume that no two elements have the same key.
 
-to present the dynamic set, we use an array, or direct-address table, denoted by T[0..m-1], in which each position, or **slot**, corresponds to a key in the universe U (check fig 11.1(, slot k points to an element in the set with key k. if the set contains no element with key k, then T[k]=NIL.
+to present the dynamic set, we use an array, or direct-address table, denoted by T[0..m-1], in which each position, or **slot**, corresponds to a key in the universe U (check fig 11.1), slot k points to an element in the set with key k. if the set contains no element with key k, then T[k]=NIL.
 
        DIRECT-ADDRESS-SEARCH(T,k)
        1   return T[k]
@@ -34,7 +34,7 @@ with direct-addressing, an element with key *k* is stored in slot *k*, with hash
           h: U-->T[0..m-1]={0,1,...,m-1}
           m: much less than the size of U. and we say an element with key k hashes into slot h(k).
 
-collision: two and more elements with different keys are hashed into the same slot. we should try to choose a suitable hash function to avoid this. one idea is to make h appear to be "random"; since|U|>m, there must be collision happening, thus, a "random" hash function can minimize the collisions, but we still need a method for resolving the collision when it occurs.
+collision: two and more elements with different keys are hashed into the same slot. we should try to choose a suitable hash function to avoid this. one idea is to make *h* appear to be "random"; since|U|>m, there must be collision happening, thus, a "random" hash function can minimize the collisions, (and make the numbers into each bucket more even), but we still need a method for resolving the collision when it occurs.
 
 ### Collision resolution by chaining
 
@@ -86,11 +86,11 @@ example: if we know that the keys are random real numbers k independently and un
 
 if we note that some applications of hash functions might require stronger properties than are provided by simple uniform hashing, then **universal hashing** provides the desired properties.
 
-#### interpreting keys as natural numbers
+## interpreting keys as natural numbers
 
 most of the hash functions assume that the universe of keys is the set N={0,1,2...} of natural numbers. thus, if the keys are not natural numbers, we find a way to interpret them as natural numbers. (for example: the character string can be interpreted as decimal integers in the ASCII character set.)
 
-#### the division method
+### the division method
 
         hash function: 
 
@@ -104,7 +104,7 @@ when using division method, usually a certain values of m are avoided:
 
  2. A prime number NOT too close to an exact power of 2 is often a good choice for m. for example: for n=2000 characters, and each character has 8 bits; if we do not mind examining an average of 3 elements (i.e. a=n/m=3) in an unsuccessful search, and so we allocate a hash table of size m= 701 (2000/3=667, choose the closest prime number, and not close to power of 2), h(k) = k mod 701.
 
-#### the multiplication method
+### the multiplication method
 
 two steps are required:
 
@@ -130,7 +130,7 @@ the above method works better with some values than others, the optimal choice d
      
        A ~ (5^0.5-1)/2 = 0.61803399
 
-#### Universal Hashing
+### Universal Hashing
 
 An effective way to avoid collision is to choose the hash function randomly in a way that is independent of the keys that are actually going to be stored --> universal hashing.
 
@@ -203,7 +203,7 @@ must be deleted.
 
 #### three common techniques to compute the probe sequences: linear probing, quadratic probing, double hashing
 
-#### Linear probing:
+### Linear probing:
 
 given an auxiliary hash function h':U--> {0,1,...,m-1}, the linear probing does the following:
  
@@ -213,7 +213,7 @@ because the initial probe determines the entire probe sequence, there are only m
 
 issue on linear probing: primary clustering. long runs of occupied slots build up, increasing the average search time. clusters arises because an empty slot preceded by i full slots gets filled next with probability (i+1)/m.
 
-#### quadratic probing
+### quadratic probing
 
 hash function:
 
@@ -221,7 +221,7 @@ hash function:
 
 h' is the aux hash function, and c1 and c2 are positive aux constants; this works much better to avoid clustering than linear probing, but to make full use of the hash table, the values of c1 and c2 and m are constrained. also if two keys have the same initial probe position, then their probe sequences are the same, since h(k1,0)=h(k2,0) implies h(k1,i)=h(k2,i). this leads to a problem called **secondary clustering**.
 
-#### double probing
+### double probing
 
 the double probing make the permutations have many of the characteristics of randomly chosen permutations:
 
