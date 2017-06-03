@@ -1,3 +1,11 @@
+# Binary Search Tree (BST) 
+
+## property
+
+
+
+
+
 # 1. BST_INORDER_TREE_WALK
 
 # 2. BST_TREE_SEARCH
