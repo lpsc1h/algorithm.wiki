@@ -1,21 +1,96 @@
 # Binary Search Tree (BST) 
 
 ## property
-sss
+each node has three attributes: parent, left, right; if left/right is missing, then its value is NIL; when a parent is missing (NIL), then the tree is empty.
 
+Let *x* be a node in a binary search tree, if *y* is a node in the left subtree of *x*, then *y.key* <= *x.key*, if *y* is a node in the right subtree of *x*, then *y.key* >= *x.key*.
 
+## operations
+- inorder-tree-walk
+- search
+- min, max
+- predecessor, successor
+- insert
+- delete
 
+## INORDER_TREE_WALK
+  this will print the key of the root of a subtree between printing the values in its left subtree and printing those in the right subtree.
 
-# 1. BST_INORDER_TREE_WALK
+      INORDER-TREE-WALK(x)
+      1  if x != NIL
+      2     INORDER-TREE-WALK(x.left)
+      3     print x.key
+      4     INORDER-TREE-WALK(x.right)  
+      // complexity: ø(n)
 
-# 2. BST_TREE_SEARCH
+# Querying a binary search tree
 
-# 3. BST_MINIMUM
+## searching
+  given a pointer to the root of the tree and a key k, TREE-SEARCH returns a pointer to a node with a key k if one exists; otherwise, it returns NIL.
+  
+     TREE-SEARCH(x,k)
+     1  if x== NIL or k==x.key
+     2      return x
+     3  if k<x.key
+     4        return TREE-SEARCH(x.left,k)    
+     4  else  return TREE-SEARCH(x.right,k) 
+     // complexity O(h), where h is the height of the tree
+     // to avoid using recursively searching, a "while" loop can be used.
+     TREE-SEARCH(x,k)
+     1  while x != NIL and k != x.key
+     2     if k < x.key
+     3          x=x.left
+     4     else x=x.right
+     5  return x
 
-# 4. BST_MAXIMUM
+## Min and Max
+this is to find the min and max key values in the tree. due to the property a BST has, the node with min key value is always the most-left one; and the node with max key value is always the most-right one.
 
-# 5. BST_TREE_SUCCESSOR
+     TREE-MIN(x)
+     1   while x.left != NIL
+     2      x=x.left
+     3   return x
 
-1. definition of successor: if every node in a tree is distinct, for a node X, its successor is the smallest node whose key is greater than x.key.
+     TREE-MAX(x)
+     1   while x.right != NIL
+     2      x=x.right
+     3   return x
+
+## successor and predecessor
+successor: given a node x, then x's successor is the node with the smallest key greater than x.key
+predecessor: given a node x, then x's predecessor is the node with the largest key smaller than x.key
+
+      TREE-SUCCESSOR(x)
+      1   if x.right != NIL             // case 1: x has right child
+      2     return TREE-MIN(x.right)    
+      3   y = x.p                       
+                                       // case 2: x does not have a right child
+                                              if x is the left child of its parent: return its parent
+                                              if x is the right child of its parent: return its grandparent
+      4   while y!=NIL and x==y.right
+      5       x=y
+      6       y=y.p
+      7   return y
+
+     // We can implement the dynamic-set operations SEARCH, MINIMUM, MAXIMUM, SUCCESSOR, and PREDECESSOR 
+     // so that each one runs in O(h) time on a binary search tree of height h.
+
+# Insertion and deletion
+insertion: an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL. it modifies T and some of the attributes of z in such a way that it inserts z into an appropriate position in the tree.
+
+     TREE-INSERT
+     1  y=NIL    // y is a sentinel to hold the last node whose key is larger than z.key
+     2  x = T.root  // the insertion starts from the root
+     3  while x!=NIL
+     4     y=x
+     5     if z.key < x.key
+     6          x=x.left
+     7     else x =x.right
+     8  z.p=y
+     9  if y==NIL
+     10   T.root=z   // tree T is empty
+     11 elseif z.key < y.key
+     12   y.left =z
+     12 else y.right = z
 
 # 6. BST_TREE_PREDECESSOR
