@@ -92,5 +92,3 @@ insertion: an element insertion is starting from the tree root. the procedure ta
      11 elseif z.key < y.key
      12   y.left =z
      12 else y.right = z
-
-# 6. BST_TREE_PREDECESSOR
