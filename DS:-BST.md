@@ -93,7 +93,7 @@ an element insertion is starting from the tree root. the procedure takes a node 
      10   T.root=z   // tree T is empty
      11 else if z.key < y.key
      12   y.left =z
-     12 else y.right = z
+     13 else y.right = z
 
 ## deletion
 the deletion is to delete one node from the tree, after the deletion, that position should be replaced by one node from the rest of the nodes in the tree. by studying the tree patterns, the following five cases covers all the cases:
