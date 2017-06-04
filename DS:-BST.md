@@ -78,10 +78,10 @@ predecessor: given a node x, then x's predecessor is the node with the largest k
 # Insertion and deletion
 
 ## insertion
-an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL. it modifies T and some of the attributes of z in such a way that it inserts z into an appropriate position in the tree.
+an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL, and search down all the way to the leaf node. it modifies T and some of the attributes of z in such a way that it inserts z into an appropriate leaf position in the tree.
 
-     TREE-INSERT
-     1  y=NIL    // y is a sentinel to hold the last node whose key is larger than z.key
+     TREE-INSERT(T,z)
+     1  y=NIL       // y is a sentinel to hold the last node whose key is larger than z.key; i.e. z will be y's child
      2  x = T.root  // the insertion starts from the root
      3  while x!=NIL
      4     y=x
@@ -89,9 +89,9 @@ an element insertion is starting from the tree root. the procedure takes a node 
      6          x=x.left
      7     else x =x.right
      8  z.p=y
-     9  if y==NIL
+     9  if y==NIL   // y is NIL, never be modified, i.e. "while" loop not executed
      10   T.root=z   // tree T is empty
-     11 elseif z.key < y.key
+     11 else if z.key < y.key
      12   y.left =z
      12 else y.right = z
 
