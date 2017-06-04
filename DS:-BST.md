@@ -76,7 +76,9 @@ predecessor: given a node x, then x's predecessor is the node with the largest k
      // so that each one runs in O(h) time on a binary search tree of height h.
 
 # Insertion and deletion
-insertion: an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL. it modifies T and some of the attributes of z in such a way that it inserts z into an appropriate position in the tree.
+
+##insertion
+an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL. it modifies T and some of the attributes of z in such a way that it inserts z into an appropriate position in the tree.
 
      TREE-INSERT
      1  y=NIL    // y is a sentinel to hold the last node whose key is larger than z.key
@@ -92,3 +94,21 @@ insertion: an element insertion is starting from the tree root. the procedure ta
      11 elseif z.key < y.key
      12   y.left =z
      12 else y.right = z
+
+##deletion
+the deletion is to delete one node from the tree, after the deletion, that position should be replaced by one node from the rest of the nodes in the tree. by studying the tree patterns, the following five cases covers all the cases:
+1. if a node x has no child ----> delete the node directly
+2. if a node x has only left child ----> delete the node and move the left child into x location
+3. if a node x has only right child ----> delete the node and move the right child into x location
+4. if a node x has two children, delete the node and find the **successor** to replace it:
+    
+--- a) if the right child of x has no left child, i.e. the right child is the successor --> use the right child to replace x location.
+
+--- b) if the right child of x has left child, use TREE-MIN() method to find the min key in the right subtree of x, which is the successor of x, and use the successor to replace x location.
+
+
+
+
+
+
+
