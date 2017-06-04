@@ -77,7 +77,7 @@ predecessor: given a node x, then x's predecessor is the node with the largest k
 
 # Insertion and deletion
 
-##insertion
+## insertion
 an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL. it modifies T and some of the attributes of z in such a way that it inserts z into an appropriate position in the tree.
 
      TREE-INSERT
@@ -95,7 +95,7 @@ an element insertion is starting from the tree root. the procedure takes a node 
      12   y.left =z
      12 else y.right = z
 
-##deletion
+## deletion
 the deletion is to delete one node from the tree, after the deletion, that position should be replaced by one node from the rest of the nodes in the tree. by studying the tree patterns, the following five cases covers all the cases:
 1. if a node x has no child ----> delete the node directly
 2. if a node x has only left child ----> delete the node and move the left child into x location
@@ -106,9 +106,33 @@ the deletion is to delete one node from the tree, after the deletion, that posit
 
 --- b) if the right child of x has left child, use TREE-MIN() method to find the min key in the right subtree of x, which is the successor of x, and use the successor to replace x location.
 
+to cover the case in 4, we first define a subroutine TRANSPLANT(), which replaces one subtree as a child of its parent with another subtree. when it replaces the subtree rooted at node *u* with the subtree rooted at node *v*, node *u*'s parent become *v*'s parent, and *u*'s parent ends up having *v* as its appropriate child.
 
+        TRANSPLANT(T,u,v)
+        1  if u.p==NIL          // if u is the root of the subtree, replace u with v
+        2    T.root =v
+        3  else if u==u.p.left  // if u is the left child of its parent, replace u with v
+        4     u.p.left=v
+        5  else u.p.right=v     // if u is the left child of its parent, replace u with v
+        6  if v!=NIL            // make v's parent point to u's parent.
+        7  v.p=u.p
 
+note: TRANSPLANT() does NOT attempt to update v.left and v.right; doing so or not doing so, is the responsibility of TRANSPLANT() caller, see this in the TREE-DELETION() method.
 
+      TREE-DELETE(T,z)
+      1 if z.left == NIL
+      2     TRANSPLANT(T,z,z.right)
+      3 else if z.right == NIL
+      4     TRANSPLANT(T,z,z.left)
+      5 else y=TREE-MIN(z.right)
+      6     if y.p !=z
+      7       TRANSPLANT(T,y,y.right)  //move y.right subtree to y location
+      8        y.right = z.right
+      9        y.right.p = y              // z's right subtree now is y's right child
+      10    TRANSPLANT(T,z,y)             // z now is placed by y; and y's parent is pointed to z's parent
+      11    y.left = z.left               // z's left subtree now is y's left child
+      12    y.left.p = y
+      // complexity: O(h) where h is the tree height.
 
 
 
