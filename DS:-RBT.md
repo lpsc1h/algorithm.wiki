@@ -25,9 +25,35 @@ properties:
 
 **A red-black tree with n internal nodes has height at most 2lg(n+1).** this can be verified by the above property 4.
 
+the longest path from a node x in a red-black tree to a descendant leaf has length at most twice that of the shortest simple path from node x to a descendant leaf.
+
 # Rotation
+the search-tree operations TREE-INSERT and TREE-DELETE, when run on a RBT with n keys, take O(lgn) time. because they modify the tree, the result may violate the RBT properties. to restore these properties, we must change the colors of some of the nodes in the tree and also change the pointer structure.
 
+**rotation** is a local operation in a search tree that preserves the BST property. when we do a left rotation on a node x, we assume that its right child y is not T.nil; x may be any node in the tree whose right child is not T.nil (i.e. x can be three cases: x is at the root; x is left child of x.p; x is right child of x.p; in all the above three cases, x.right is NOT nil), the left notation "pivots" around the link from x to y, it makes y the new root of the subtree, with x as y's left child and y's left child as x's right child.
 
+        the steps for the left-rotation:
+        1. define x.right to be y
+        2. turn y's left child into x's right subtree
+        3. link x's parent to y (i.e. y.p <= x.p)
+        4. put x on to y's left child
+
+        LEFT-ROTATION(T,x)
+        1   y=x.right             // step 1
+
+        2   x.right = y.left      // step 2
+        3   if y.left != T.nil    // if y.left is not empty, make x as its new parent
+        4       y.left.p=x
+
+        5   y.p = x.p             // step 3
+        6   if x.p==T.nil
+        7      T.root = y
+        8   else if x==x.p.left
+        9           x.p.left=y
+        10  else x.p.right=y
+
+        11  y.left=x              // step 4
+        12  x.p=y
 
 
 
