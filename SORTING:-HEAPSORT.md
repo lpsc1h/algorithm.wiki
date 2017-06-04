@@ -1,3 +1,4 @@
+An array A represents a heap is an object that has two attributes: *A.length*, which gives the number of elements in the array, and *A.heap-size*, which represents how many elements in the heap are stored within array A.
 ## BASIC OPERATION:
 
 the heapsort is a comparison sorting! 
