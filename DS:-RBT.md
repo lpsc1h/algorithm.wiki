@@ -55,5 +55,12 @@ the search-tree operations TREE-INSERT and TREE-DELETE, when run on a RBT with n
         11  y.left=x              // step 4
         12  x.p=y
 
+# Insertion
+the insertion is based on the BST TREE-INSERT() method: an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL, and search down all the way to the leaf node, the color of z is set to be **red**. to guarantee the RBT property, a method called RB-INSERT-FIXUP() is called to recolor the nodes and performs rotations.
+
+      by studying the pattern, only when the inserted node is appended to node in following case, we need to fix the tree:
+                                   B
+                                  /  \
+                                 R    R
 
 
