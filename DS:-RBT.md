@@ -58,9 +58,56 @@ the search-tree operations TREE-INSERT and TREE-DELETE, when run on a RBT with n
 # Insertion
 the insertion is based on the BST TREE-INSERT() method: an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL, and search down all the way to the leaf node, the color of z is set to be **red**. to guarantee the RBT property, a method called RB-INSERT-FIXUP() is called to recolor the nodes and performs rotations.
 
-      by studying the pattern, only when the inserted node is appended to node in following case, we need to fix the tree:
+      by studying the pattern, only when the inserted node is appended to node 
+      in following case, we need to fix the tree:
                                    B
                                   /  \
                                  R    R
+
+in the above pattern, B.p can be either Black or Red. 
+
+1. if it's black, once a node (with R color) is inserted to either one of its Red child, we can simply swap the color between the node and its children:
+
+                                     B
+                                    /
+                                   R
+                                  /  \
+                                 B    B
+                                /
+                               R (inserted node)
+
+2. if it's red, after doing the above color swapping, we can get the following tree.
+ 
+                                       B
+                                      /  \
+                                     R    ?
+                                    / \
+                                   R   B
+                                  /  \
+                                 B    B
+                                /
+                               R (inserted node)
+
+then we will make the first rotation at the higher red node:
+
+                                     B
+                                    /  \
+                                   R    ?
+                                  /  \
+                                 B    R
+                                /    / \
+                (inserted node)R    B   B
+
+fix the color:
+
+                                     B
+                                    /  \
+                                   R    ?
+                                  /  \
+                                 B    B
+                                /    / \
+                (inserted node)R    R   R
+
+**please go to the tex book to review all the cases**
 
 
