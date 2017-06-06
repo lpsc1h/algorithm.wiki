@@ -63,9 +63,10 @@ we shall determine what violations of the RB properties are introduced in RB-INS
 property 2 is violated if z is the root, i.e. the original tree is empty.
 property 4 is violated if z's parent is red.
 
+## fixup()
 the basic solution is: we should try re-coloring first, and if the re-coloring does not work, then we will have to deal with two main cases depending on the color of the uncle node. If the uncle is red (i.e. the same as the inserted node color), we do recoloring. If uncle is black, we do rotations and/or recoloring. for the case "uncle is red", since node is changed to red, we should use the "while loop" to search upwards until there is no more violation.
 
-               RBT-INSERT-FIXUP()
+               RBT-INSERT-FIXUP(T,z)
                1  while z.p.color==red
                   {                                // detect there is violation!
 
@@ -95,6 +96,31 @@ the basic solution is: we should try re-coloring first, and if the re-coloring d
                      }
                15  }
                16  T.root.color=black               // if the original tree is empty; if the original tree has only one or two level.
+
+## insert()
+
+       RBT-INSERT(T,z)
+       1  y=T.NIL       // y is a sentinel to hold the last node whose key is larger than z.key; i.e. z will be y's child
+       2  x = T.root  // the insertion starts from the root
+       3  while x!=T.NIL
+       4     y=x
+       5     if z.key < x.key
+       6          x=x.left
+       7     else x =x.right
+       8  z.p=y
+       9  if y==T.NIL   // y is NIL, never be modified, i.e. "while" loop not executed
+       10   T.root=z   // tree T is empty
+       11 else if z.key < y.key
+       12   y.left =z
+       13 else y.right = z
+       14 z.left = T.NIL
+       15 z.right = T.NIL
+       16 z.color = red
+       17 RBT-INSERT-FIXUP(T,z)
+
+
+
+
 
 
 
