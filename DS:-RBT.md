@@ -72,26 +72,26 @@ the basic solution is: we should try re-coloring first, and if the re-coloring d
                2     if z.p==z.p.p.left{           // let's first check when z's parent is left child of its grandparent.
 
                3          y=z.p.p.right            // this is z's uncle
-               4          if y.color==red
+               4          if y.color==red          // CASE 1
                           {                        // when z and z's uncle have the same color: red
                5                z.p.p.color=red
                6                z.p.color =black
                7                y.color=black
                8                z=z.p.p
                           }                        // move z to z's grandparent, since there may be violation over there.
-               9          else
+               9          else                     // CASE 2
                           {
-               10               if z==z.p.right
+               10               if z==z.p.right    // CASE 2 (1): when there is zig-zag
                                 {
                11                     z=z.p
-               12                     LEFT-ROTATION(T,z)
+               12                     LEFT-ROTATION(T,z)  // after this procedure, the tree is straight! which turn into CASE 2 (2).
                                 }
-               13               z.p.color=black
+               13               z.p.color=black    // CASE 2 (2): when the tree is straight
                14               z.p.p.color=red
                13               RIGHT-ROTATION(T,z.p)
                            }
-               14    else
-                     {  ....
+               14    else                           // now let's check when z's parent is right child of its grandparent.
+                     {  ....                        // the procedure will be the same as above, but swap left/right
                      }
                15  }
                16  T.root.color=black               // if the original tree is empty; if the original tree has only one or two level.
