@@ -58,7 +58,57 @@ the search-tree operations TREE-INSERT and TREE-DELETE, when run on a RBT with n
 # Insertion
 the insertion is based on the BST TREE-INSERT() method: an element insertion is starting from the tree root. the procedure takes a node z for which z.key=v; z.left=NIL; and z.right=NIL, and search down all the way to the leaf node, the color of z is set to be **red**. to guarantee the RBT property, a method called RB-INSERT-FIXUP() is called to recolor the nodes and performs rotations.
 
-1. we shall determine what violations of the RB properties are introduced in RB-INSERT() when node z is inserted and colored red (check the properties above, the only properties that might be violated are property 2 and 4; they requires the root to be black and the red node cannot have red child.
+we shall determine what violations of the RB properties are introduced in RB-INSERT() when node z is inserted and colored red (check the properties above, the only properties that might be violated are property 2 and 4; they requires the root to be black and the red node cannot have red child.
 
 property 2 is violated if z is the root, i.e. the original tree is empty.
 property 4 is violated if z's parent is red.
+
+the basic solution is: we should try re-coloring first, and if the re-coloring does not work, then we will have to deal with two main cases depending on the color of the uncle node. If the uncle is red (i.e. the same as the inserted node color), we do recoloring. If uncle is black, we do rotations and/or recoloring. for the case "uncle is red", since node is changed to red, we should use the "while loop" to search upwards until there is no more violation.
+
+               RBT-INSERT-FIXUP()
+               1  while z.p.color==red
+                  {                                // detect there is violation!
+
+               2     if z.p==z.p.p.left{           // let's first check when z's parent is left child of its grandparent.
+
+               3          y=z.p.p.right            // this is z's uncle
+               4          if y.color==red
+                          {                        // when z and z's uncle have the same color: red
+               5                z.p.p.color=red
+               6                z.p.color =black
+               7                y.color=black
+               8                z=z.p.p
+                          }                        // move z to z's grandparent, since there may be violation over there.
+               9          else
+                          {
+               10               if z==z.p.right
+                                {
+               11                     z=z.p
+               12                     LEFT-ROTATION(T,z)
+                                }
+               13               z.p.color=black
+               14               z.p.p.color=red
+               13               RIGHT-ROTATION(T,z.p)
+                           }
+               14    else
+                     {  ....
+                     }
+               15  }
+               16  T.root.color=black               // if the original tree is empty; if the original tree has only one or two level.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
