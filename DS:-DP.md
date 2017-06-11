@@ -64,7 +64,39 @@ attribute of each node on the path. Since this path has length O(lgn) in an n-no
 red-black tree, the additional time spent maintaining size attributes in the first
 phase is O(lgn), the overall run time is O(lgn).
 
-         
+## how to augment a data structure
+the general processes are:
+1. choose an underlying data structure
+2. determine additional information to maintain in the underlying data structure
+3. verify that we can maintain the additional information for the basic modifying operations on the underlying data structure
+4. develop new operations
 
+### augmenting RBT
+theorem: Let *f* be an attribute that augments a RBT *T* of n nodes, and suppose that the value of *f* for each node x depends on only the information in the nodes x, x.left, and x.right, possibly including x.left.f and x.right.f. (for example, f=size here), then, we can maintain the values of f in all nodes of T during insertion and deletion without asymptotically affecting the O(lgn) performance of these operations.
 
+# Interval trees
+intervals are convenient for representing events that each occupy a continuous period of time. we can represent an interval [t1,t2] as an object *i*, with attributes *i.low=t1* (the low endpoint) and *i.high=t2* (the high endpoint). we say i and i' overlap if: !(i.high<i'.low OR i.low>i'.high)--> if i.low<=i'.high AND i'.low<=i.high.
 
+**interval tree**: an interval tree is a RBT that maintains a dynamic set of elements, with each element x containing an interval x.int. interval trees support the following operations:
+1. interval-insert(T,x): add the element x, whose int attribute is assumed to contain an interval, to the interval tree *T*.
+2. interval-delete(T,x): remove the element x from the interval tree *T*.
+3. interval-search(T,i): returns a pointer to an element x in the interval tree T such that x.int overlaps interval i, or pointer to the sentinel T.nil if no such elements is in the set.
+
+### steps to augment the RBT:
+1. underlying data structure: choose RBT in which each node x contains an interval x.int, and the key of x is the low endpoint, x.int.low, of the interval. thus, an inorder tree walk of the data structure lists the intervals in sorted order by the low endpoint.
+2. additional information: add a value *x.max*, which is the max value of any interval endpoint stored in the subtree rooted at x.
+3. maintaining the information: we must verify insertion and deletion take O(lgn) time on an interval tree of *n* nodes, we can determine *x.max* given interval *x.int* and the *max* values of node x's children:
+
+              x.max=max{x.int.high, x.left.max, x.right.max}
+
+thus, the insertion and deletion run in O(lgn) time. actually we can update the *max* attributes after a rotation in O(1) time.
+4. developing new operations: design a new operation INTERVAL-SEARCH(T,i), which finds a node in tree T whose interval overlaps interval *i*.
+
+      INTERVAL-SEARCH(T,i)
+      1  x=T.root
+      2  while x!=T.nil and i does not overlap x.int
+      3       if x.left!=T.nil and x.left.max>=i.low
+      4             x=x.left
+      5       else  x=x.right
+      6  return x
+Any execution of INTERVAL-SERACH() method either returns a node whose interval overlaps i, or it returns T.nil and the tree T contains no node whose interval overlaps i.
