@@ -1,6 +1,6 @@
 # Dynamic Order Statistic (OS)
 1. Order Statistic (OS): the *i*th order statistic of a set of n elements, where *i* belongs to {1,2,..,n}, is simply the element in the set with the *i*th smallest key.
-2. OS tree T: an RBT with the following properties: parent; left and right child; key; color; and **size**. the **x.size** here means the number of (internal) nodes in the subtree rooted at *x* (including *x* itself), that is, the size of the subtree. we also define the sentinel's size to be 0, i.e. T.nil.size==0. so we have:
+2. OS tree T: an RBT with the following properties: parent; left and right child; key; color; and **size**. the **x.size** here means the number of (internal) nodes in the subtree rooted at *x* (including *x* itself), that is, the size of the subtree **[ x.size is not necessary an indicator about the order of x in the tree, it only shows the numbers, including itself, in the subtree rooted in x]**. we also define the sentinel's size to be 0, i.e. T.nil.size==0. so we have:
 
          x.size = x.left.size + x.right.size +1
 
@@ -43,14 +43,15 @@ To maintain the subtree sizes in the first phase, we simply increment x.size for
 each node x on the simple path traversed from the root down toward the leaves. The
 new node added gets a size of 1. Since there are O(lgn) nodes on the traversed
 path, the additional cost of maintaining the size attributes is O(lgn).
+
 In the second phase, the only structural changes to the underlying red-black tree
 are caused by rotations, of which there are at most two. Moreover, a rotation is
 a local operation: only two nodes have their size attributes invalidated. The link
 around which the rotation is performed is incident on these two nodes. Referring
 to the code for LEFT-ROTATE(T,x), we add the following lines:
 
-      13   y.size=x.size
-      14   x.size=x.left.size + x.right.size +1
+      13   y.size=x.size    // y now is the "root", so its size will be the same as x.size, x was the root
+      14   x.size=x.left.size + x.right.size +1 //calculation of x's size
       // the change to the RIGHT-ROTATION is symmetric
 
 **deletion**: Deletion from a red-black tree also consists of two phases: the first operates
