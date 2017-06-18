@@ -1,5 +1,8 @@
 ### 1. the max-subarray problem
 
+// using Divide-Conquer to solve the max-subarray problem: O(nlgn)
+// using the linear method mentioned in question 4.1-5: O(n)
+
 #### 1.1 background: stock buy-and-sell to max the profit
 
 #### 1.2 for an array A[low..high], define mid=[(low+high)/2]; the max sub-array A[i..j] exists in one of the following sections:
