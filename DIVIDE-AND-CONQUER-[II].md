@@ -57,4 +57,66 @@ then we can compare these THREE subarrays and find the largest one within A[low.
 
     overall complexity: O(nlgn)
 
-  
+ ### 2. Stassen's algo for matrix multiplication
+   if we use a native way to calculate the matrix multiplication, the running time will be: O(n^3).
+   
+   if we divide a n x n matrix into four n/2 x n/2 matrix, we can use the following recursive way to calculate the result:
+   
+           Square-martrix-multiply-recursive(A,B)
+           1   n = A.rows
+           2   let C be a new n x n matrix
+           3   if n==1
+           4     c11=a11 x b11
+           5   else partition A,B and C as in equations (4.9) in textbook
+           6     C11= Square-martrix-multiply-recursive(A11,B11)
+                    + Square-martrix-multiply-recursive(A12,B21)
+           7     C12= Square-martrix-multiply-recursive(A11,B12)
+                    + Square-martrix-multiply-recursive(A12,B22)
+           8     C11= Square-martrix-multiply-recursive(A21,B11)
+                    + Square-martrix-multiply-recursive(A22,B21)
+           9     C11= Square-martrix-multiply-recursive(A21,B12)
+                    + Square-martrix-multiply-recursive(A22,B22)
+           10  return C
+
+the running time is described as: **T(n)=8T(n/2)+O(n^2)** (n>1) --> the factor "8" leads the overall running time to O(n^3).
+
+#### Strassen's method
+the concept for this method is, instead of performing eight recursive multiplications of n/2 x n/2 matrixes, it performs only seven. the factor "7" leads the overall running time to O(n^lg7)-->O(n^2.81).
+
+### 3. Master theorem
+the master method provides a "cookbook" method for solving the recurrences of the form:
+   
+      T(n)=aT(n/b)+f(n)
+
+this describes the running time of an algo that divides a problem of size n into a subproblems, each of size n/b, where a and b are positive constants. the a subproblems are solved recursively, each in time T(n/b). the function f(n) encompasses the cost of dividing the problem and combining the results of the subproblems.
+
+Let a>=1 and b>=1 be constants, let f(n) be a function, and let T(n) be defined on the non-negative integers by the recurrence:
+
+        T(n)=aT(n/b)+f(n)
+
+then the following asymptotic bounds hold:
+
+- if f(n)=O(n^(logb,a-∆)) for some constant ∆>0, then T(n)=ø(n^logb,a)
+- if f(n)=ø(n^(logb,a)), then T(n)=ø(n^logb,a*lgn)
+- if f(n)=Ω(n^(logb,a+∆)) for some constant ∆>0, and if af(n/b)<=cf(n) for some constant c<1, and all sufficiently large n, then T(n)=ø(f(n))
+
+in each of the three cases, we compare the function f(n) with the function n^logb,a, intuitively, the larger of the two functions determines the solution to the recurrence.
+
+in the first case, f(n) must be polynomially smaller than n^logb,a by n^∆, i.e.
+
+                       (n^logb,a)/f(n) > n^∆
+
+then T(n) running time is at ø(n^logb,a). 
+
+
+
+
+
+
+
+
+
+
+
+
+
