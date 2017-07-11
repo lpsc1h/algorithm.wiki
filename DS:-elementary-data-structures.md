@@ -14,7 +14,7 @@
       peek (check the top element of the stack without removing it from the stack);
       search (search and return a 1-based position where an object is on this stack).
 
- to define a data as a **stack** type:
+ to define a data as a **stack** type (example):
  
       stack<Integer> st = new stack<Integer>();
    
