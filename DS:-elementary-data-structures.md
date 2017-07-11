@@ -6,9 +6,17 @@
 
 ### Stacks
 
-##### operations: delete (pop); insert (push); isEmpty; peek (check the top element of the stack without removing it from the stack); search (search and return a 1-based position where an object is on this stack).
+##### operations: there are in total 5 operations on stack in Java.
 
- in Java, there are more methods implemented, and we can just call the methods to do the operations:
+      delete (pop); 
+      insert (push);
+      isEmpty; 
+      peek (check the top element of the stack without removing it from the stack);
+      search (search and return a 1-based position where an object is on this stack).
+
+ to define a data as a **stack** type:
+ 
+      stack<Integer> st = new stack<Integer>();
    
  https://docs.oracle.com/javase/8/docs/api/java/util/Stack.html
 
