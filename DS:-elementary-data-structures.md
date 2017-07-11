@@ -6,11 +6,11 @@
 
 ### Stacks
 
-##### operations: delete (pop); insert (push); isEmpty; etc
+##### operations: delete (pop); insert (push); isEmpty; peek (check the 1st element of the stack without removing it from the stack); search (search and return a 1-based position where an object is on this stack).
 
  in Java, there are more methods implemented, and we can just call the methods to do the operations:
    
- https://docs.oracle.com/javase/7/docs/api/java/util/Stack.html
+ https://docs.oracle.com/javase/8/docs/api/java/util/Stack.html
 
 
       STACK-EMPTY(S)
