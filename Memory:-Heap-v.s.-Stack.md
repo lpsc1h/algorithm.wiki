@@ -80,7 +80,7 @@ This area can be addressed and accessed using pointers from the code. Auto varia
 
 #### Code segment
 
-The program code is the code area where the executable code is available for execution. This area is also of fixed size. This can be accessed only be function pointers and not by other data pointers. Another important information to note here is that the system may consider this area as read only memory area and any attempt to write in this area leads to undefined behavior.
+The program code is the code area where the executable code is available for execution. This area is also of fixed size. This can be accessed only by function pointers and not by other data pointers. Another important information to note here is that the system may consider this area as read only memory area and any attempt to write in this area leads to undefined behavior.
 
 Constant strings may be placed either in code or data area and that depends on the implementation.
 
