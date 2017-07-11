@@ -6,7 +6,7 @@
 
 ### Stacks
 
-##### operations: delete (pop); insert (push); isEmpty; peek (check the 1st element of the stack without removing it from the stack); search (search and return a 1-based position where an object is on this stack).
+##### operations: delete (pop); insert (push); isEmpty; peek (check the top element of the stack without removing it from the stack); search (search and return a 1-based position where an object is on this stack).
 
  in Java, there are more methods implemented, and we can just call the methods to do the operations:
    
