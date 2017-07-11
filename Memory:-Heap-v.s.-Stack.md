@@ -30,6 +30,60 @@ Unlike the stack, variables created on the heap are accessible by any function, 
 
 Java Heap space is used by java runtime to allocate memory to Objects and JRE classes. Whenever we create any object, it’s always created in the Heap space. Garbage Collection runs on the heap memory to free the memory used by objects that doesn’t have any reference. Any object created in the heap space has global access and can be referenced from anywhere of the application.
 
+
+          +--------------------------+
+          |                          |
+          |      command line        |
+          |        arguments         |
+          |    (argc and argv[])     |
+          |                          |
+          +--------------------------+
+          | Stack                    |
+          | (grows-downwards)        |
+          |                          |
+          |                          |
+          |                          |
+          |         F R E E          |
+          |        S P A C E         |
+          |                          |
+          |                          |
+          |                          |
+          |                          |
+          |     (grows upwards) Heap |
+          +--------------------------+
+          |                          |
+          |    Initialized data      |
+          |         segment          |
+          |                          |
+          +--------------------------+
+          |                          |
+          |     Initialized to       |
+          |        Zero (BSS)        |
+          |                          |
+          +--------------------------+
+          |                          |
+          |      Program Code        |
+          |                          |
+          +--------------------------+
+
+#### Data Segment
+
+The data segment contains the global and static data that are explicitly initialized by the users containing the intialized values.
+
+The other part of data segment is called BSS (because of the old IBM systems had that segment initialized to zero). It is the part of memory where the OS initializes the memory block to zeros. That is how the uninitialized global data and static get default value as zero. This area is fixed and has static size.
+
+The data area is separated into two areas based on explicit initialization because the variables that are to be initialized can be initialized one-by-one. However, the variables that are not initialized need not be explicitly initialized with 0's one-by-one. Instead of that, the job of initializing the variable is left to the OS. This bulk initialization can greatly reduce the time required to load the executable file.
+
+Mostly the layout of the data segment is in the control of the underlying OS, still some loaders give partial control to the users. This information may be useful in applications such as embedded systems.
+
+This area can be addressed and accessed using pointers from the code. Auto variables have overhead in initializing the variables each time they are required and code is required to do that initialization. However, the variables in the data area does not have such runtime overload because the initialization is done only once and that too at loading time.
+
+#### Code segment
+
+The program code is the code area where the executable code is available for execution. This area is also of fixed size. This can be accessed only be function pointers and not by other data pointers. Another important information to note here is that the system may consider this area as read only memory area and any attempt to write in this area leads to undefined behavior.
+
+Constant strings may be placed either in code or data area and that depends on the implementation.
+
 # 3. Stack vs Heap Pros and Cons
 
 ## Stack
