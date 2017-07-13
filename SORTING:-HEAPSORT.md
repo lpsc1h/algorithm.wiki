@@ -108,7 +108,7 @@ for an array A[1...n], elements with index from (n/2+1) to n are at the leaf nod
          Build_Max_Heap(A)
          A.heap_size = A.length
          for index =(n/2) downto 1
-              Max_Heap(A,index)
+              Max_Heapify(A,index)
         // return A
          
        the upper bound for this is O(nlgn); and the bound of this algorithm is O(n)
