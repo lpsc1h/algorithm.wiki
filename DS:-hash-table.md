@@ -275,6 +275,8 @@ check here: https://docs.oracle.com/javase/8/docs/api/java/util/Hashtable.html
 
 the hasCode() method is in Java, and call the hash function and return the hash code of the input.
 
+check here: https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--
+
 
 
 
