@@ -242,7 +242,9 @@ where m' is chosen slightly less than m, (say, m-1).
 
 # Hashing in Java
 
-## Class: HashMap
+### Class: HashMap
+
+this is a data structure.
 
 check here: https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html
 
@@ -250,7 +252,9 @@ HashMap is a collection class that is designed to store elements as key-value pa
 
 HashSet and HashMap will be printed in no particular order. If the order of insertion is important in your application, you should use LinkeHashSet and/or LinkedHashMap classes. If you want to print dtata in sorted order, you should use TreeSet and or TreeMap classes
 
-## Class: HashSet
+### Class: HashSet
+
+this is a data structure.
 
 check here: https://docs.oracle.com/javase/8/docs/api/java/util/HashSet.html
 
@@ -261,10 +265,15 @@ HashSet is a regular set - all objects in a set are distinct. HashSet stores and
       set.contains(key) -- returns true if the set has that key.
       set.iterator() -- returns an iterator over the elements
 
-## Class: Hashtable<K,V>
+HashSet and HashMap will be printed in no particular order. If the order of insertion is important in your application, you should use LinkeHashSet and/or LinkedHashMap classes. If you want to print data in sorted order, you should use TreeSet and or TreeMap classes
+
+### Class: Hashtable<K,V>
 
 check here: https://docs.oracle.com/javase/8/docs/api/java/util/Hashtable.html
 
+### method: hashCode()
+
+the hasCode() method is in Java, and call the hash function and return the hash code of the input.
 
 
 
