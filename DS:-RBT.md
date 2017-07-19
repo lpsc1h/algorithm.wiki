@@ -118,7 +118,7 @@ the basic solution is: we should try re-coloring first, and if the re-coloring d
        16 z.color = red
        17 RBT-INSERT-FIXUP(T,z)
 
-
+# Deletion
 
 
 
