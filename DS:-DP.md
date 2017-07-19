@@ -1,6 +1,12 @@
+### textbook data structure:
+
+doubly linked list; a hash table; a binary search tree.
+
+Augmented data structure is usually just storing additional information in the textbook data structure.
+
 # Dynamic Order Statistic (OS)
 1. Order Statistic (OS): the *i*th order statistic of a set of n elements, where *i* belongs to {1,2,..,n}, is simply the element in the set with the *i*th smallest key.
-2. OS tree T: an RBT with the following properties: parent; left and right child; key; color; and **size**. the **x.size** here means the number of (internal) nodes in the subtree rooted at *x* (including *x* itself), that is, the size of the subtree **[ x.size is not necessary an indicator about the order of x in the tree, it only shows the numbers, including itself, in the subtree rooted in x]**. we also define the sentinel's size to be 0, i.e. T.nil.size==0. so we have:
+2. OS tree T: an OS tree is simply a red-black tree with additional information stored in each node: *x.size*. so it is an RBT with the following properties: *x.parent; x.left and x.right child; x.key; x.color; and **x.size***. the **x.size** here means the number of (internal) nodes in the subtree rooted at *x* (including *x* itself), that is, the size of the subtree **[ x.size is not necessary an indicator about the order of x in the tree, it only shows the numbers, including itself, in the subtree rooted in x]**. we also define the sentinel's size to be 0, i.e. T.nil.size==0. so we have:
 
          x.size = x.left.size + x.right.size +1
 
@@ -14,16 +20,16 @@ this operation retrieves an element with a given rank *i*, a pointer to the node
           1  r=x.left.size+1                //this is the OS of x
           2  if i==r
           3     return r
-          4  else if i<r                    // node with pointer value equals to i is at x left subtree
+          4  else if i<r                    // node with pointer value equals to i is within x left subtree
           5     return OS-Select(x.left,i)
-          6  else return OS-Select(x.right,i-r) // node with pointer value equals to i is at x left subtree
+          6  else return OS-Select(x.right,i-r) // node with pointer value equals to i is within x left subtree
 
 ## determining the rank of an element
-## OS-RANK(T,x)
+### OS-RANK(T,x)
 given a pointer to a node x in an OS tree T, the procedure returns the position of x in the linear order determined by an inorder tree walk.
 
          OS-Rank(T,x)
-         1  r=x.left.size+1    //size of x left subtree
+         1  r=x.left.size+1    //size of x left subtree PLUS itself
          2  y=x
          3  while y!= T.root
          4      if y==y.p.right
@@ -54,15 +60,10 @@ to the code for LEFT-ROTATE(T,x), we add the following lines:
       14   x.size=x.left.size + x.right.size +1 //calculation of x's size
       // the change to the RIGHT-ROTATION is symmetric
 
+there are **at most two** rotations are performed during insertion into a RBT, so we spend only O(1) additional time updating *size* attributes in this augmented data structure. thus the total time for insertion into an *n*-node OS tree is O(lgn).
+
 **deletion**: Deletion from a red-black tree also consists of two phases: the first operates
-on the underlying search tree, and the second causes at most three rotations and
-otherwise performs no structural changes. (See Section 13.4.) The first phase
-either removes one node y from the tree or moves upward it within the tree. To
-update the subtree sizes, we simply traverse a simple path from node y (starting
-from its original position within the tree) up to the root, decrementing the size 
-attribute of each node on the path. Since this path has length O(lgn) in an n-node
-red-black tree, the additional time spent maintaining size attributes in the first
-phase is O(lgn), the overall run time is O(lgn).
+on the underlying search tree, and the second causes **at most three** rotations and otherwise performs no structural changes. (See Section 13.4.) The first phase either removes one node y from the tree or moves upward it within the tree. To update the subtree sizes, we simply traverse a simple path from node y (starting from its original position within the tree) up to the root, decrementing the size  attribute of each node on the path. Since this path has length O(lgn) in an n-node red-black tree, the additional time spent maintaining size attributes in the first phase is O(lgn), the overall run time is O(lgn).
 
 ## how to augment a data structure
 the general processes are:
