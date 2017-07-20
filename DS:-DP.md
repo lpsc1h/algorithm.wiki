@@ -78,7 +78,15 @@ theorem: Let *f* be an attribute that augments a RBT *T* of n nodes, and suppose
 # Interval trees
 intervals are convenient for representing events that each occupy a continuous period of time. we can represent an interval [t1,t2] as an object *i*, with attributes *i.low=t1* (the low endpoint) and *i.high=t2* (the high endpoint). we say i and i' overlap if: !(i.high<i'.low OR i.low>i'.high)--> if i.low<=i'.high AND i'.low<=i.high.
 
-**interval tree**: an interval tree is a RBT that maintains a dynamic set of elements, with each element x containing an interval x.int. interval trees support the following operations:
+**interval tree**: an interval tree is a RBT that maintains a dynamic set of elements, with each element x containing an interval x.int. so a node in an interval tree has the following attributes:
+- x.color
+- x.left
+- x.right
+- x.parent
+- x.int
+- x.max
+
+interval trees support the following operations:
 1. interval-insert(T,x): add the element x, whose int attribute is assumed to contain an interval, to the interval tree *T*.
 2. interval-delete(T,x): remove the element x from the interval tree *T*.
 3. interval-search(T,i): returns a pointer to an element x in the interval tree T such that x.int overlaps interval i, or pointer to the sentinel T.nil if no such elements is in the set.
