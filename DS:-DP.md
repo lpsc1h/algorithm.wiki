@@ -109,3 +109,4 @@ thus, the insertion and deletion run in O(lgn) time. actually we can update the 
       5       else  x=x.right
       6  return x
 Any execution of INTERVAL-SERACH() method either returns a node whose interval overlaps i, or it returns T.nil and the tree T contains no node whose interval overlaps i.
+
