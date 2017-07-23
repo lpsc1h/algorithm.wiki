@@ -96,6 +96,19 @@ the following procedure takes a price table p and a rod size n, and it calls EXT
 
 
 
+# Elements of Dynamic Programming
+two key ingredients that an optimization problem must have in order for dynamic programming to apply: optimal substructure and overlapping subproblems.
+
+### Optimal substructure
+
+the first step in solving an optimization problem by dynamic programming is to characterize the structure of an optimal solution. A problem exhibits optimal substructure if an optimal solution to the problem contains within it optimal solutions to the subproblems. whenever a problem exhibits optimal substructure, we have a good clue that DP might apply. in DP, we build an optimal solution to the problem from optimal solutions to subproblems.
+
+A common pattern to follow to discover an optimal substructure:
+- you show that a solution to the problem consists of making a choice, and making this choice leaves one or more subproblems to be solved
+- you suppose that for a given problem, you are given the choice that leads to an optimal solution
+- given this choice, you determine which subproblems ensue and how to best characterize the resulting space of subproblems
+- You show that the solutions to the subproblems used within an optimal solution to the problem must themselves be optimal by using a “cut-and-paste” technique. You do so by supposing that each of the subproblem solutions is not
+optimal and then deriving a contradiction. In particular, by “cutting out” the non-optimal solution to each subproblem and “pasting in” the optimal one, you show that you can get a better solution to the original problem, thus contradicting your supposition that you already had an optimal solution. if an optimal solution gives rise to more than one subproblem, they are typically so similar that you can modify the cut-and-paste argument for one to apply to the others with little effort.
 
 
 
