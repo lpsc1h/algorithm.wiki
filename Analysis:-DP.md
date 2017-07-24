@@ -110,6 +110,30 @@ A common pattern to follow to discover an optimal substructure:
 - You show that the solutions to the subproblems used within an optimal solution to the problem must themselves be optimal by using a “cut-and-paste” technique. You do so by supposing that each of the subproblem solutions is not
 optimal and then deriving a contradiction. In particular, by “cutting out” the non-optimal solution to each subproblem and “pasting in” the optimal one, you show that you can get a better solution to the original problem, thus contradicting your supposition that you already had an optimal solution. if an optimal solution gives rise to more than one subproblem, they are typically so similar that you can modify the cut-and-paste argument for one to apply to the others with little effort.
 
+### Overlapping subproblems
+The second ingredient that an optimization problem must have for dynamic programming to apply is that the space of subproblems must be “small” in the sense that a recursive algorithm for the problem solves the same subproblems over and over, rather than always generating new subproblems. Typically, the total number of distinct subproblems is a polynomial in the input size. When a recursive algorithm revisits the same problem repeatedly, we say that the optimization problem has overlapping subproblems.4 In contrast, a problem for which a divide-andconquer
+approach is suitable usually generates brand-new problems at each step of the recursion. Dynamic-programming algorithms typically take advantage of overlapping subproblems by solving each subproblem once and then storing the solution in a table where it can be looked up when needed, using constant time per lookup.
+
+Whenever a recursion tree for the natural recursive solution to a problem contains the same subproblem repeatedly, and the total number of distinct subproblems is small, dynamic programming can improve efficiency, sometimes dramatically.
+
+# LCS (Longest-Common-Sequence) problem
+given two sequences:
+      X=<x1,x2,...,xm>
+and
+      Y=<y1,y2,...,yn>
+find a maximum length common sequence of X and Y. (common sequence: a subsequence of both X and Y with a strictly increasing sequence.)
+
+- step 1: characterizing the LCS
+the LCS problem has an optimal substructure property: the natural classes of subproblems correspond to pairs of "prefixes" of the two input sequences.
+      theorem: optimal substructure of an LCS
+      Let X=<x1,x2,...,xm> and Y=<y1,y2,...,yn> be sequences, and let Z=<z1,z2,...,zk> be any LCS of X and Y.
+      1. if xm=yn, then zk=xm=yn, and Zk-1 is an LCS of Xm-1 and Yn-1;
+      2. if xm!=yn, then zk!=xm implies that Z is an LCS of Xm-1 and Y;
+      3. if xm!=yn, then zk!=yn implies that Z is an LCS of X and Yn-1;
+
+
+
+
 
 
 
