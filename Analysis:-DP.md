@@ -124,7 +124,9 @@ and
 find a maximum length common sequence of X and Y. (common sequence: a subsequence of both X and Y with a strictly increasing sequence.)
 
 - step 1: characterizing the LCS
+
 the LCS problem has an optimal substructure property: the natural classes of subproblems correspond to pairs of "prefixes" of the two input sequences.
+
       theorem: optimal substructure of an LCS
       Let X=<x1,x2,...,xm> and Y=<y1,y2,...,yn> be sequences, and let Z=<z1,z2,...,zk> be any LCS of X and Y.
       1. if xm=yn, then zk=xm=yn, and Zk-1 is an LCS of Xm-1 and Yn-1;
