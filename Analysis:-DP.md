@@ -133,6 +133,58 @@ the LCS problem has an optimal substructure property: the natural classes of sub
       2. if xm!=yn, then zk!=xm implies that Z is an LCS of Xm-1 and Y;
       3. if xm!=yn, then zk!=yn implies that Z is an LCS of X and Yn-1;
 
+the above theorem tells us that an LCS of two sequences contains within it an LCS of prefixes of the two sequences. thus, the LCS problem has an optimal-substructure property. a recursive solution also has the overlapping-subproblems property.
+
+-step 2: A recursive solution
+we should examine either one or two subproblems when finding an LCS of X=<x1,x2,...,xm> and Y=<y1,y2,...,yn>. if xm=yn, we must find an LCS of Xm-1 and Yn-1; appending xm=yn to this LCS yields an LCS of X and Y. if xm!=yn, then we must solve two subproblems: finding an LCS of Xm-1 and Y and finding an LCS of X and Yn-1. whichever of these two LCSs is longer is an LCS of X and Y. because these cases exhaust all possibilities, we know that one of the optimal subproblem solutions must appear within an LCS of X and Y.
+
+we can readily see the overlapping-subproblems property in the LCS problem. to find an LCS of X and Y, we may need to find the LCSs of X and Yn-1 and of Xm-1 and Y. but each of these subproblems has the sub-subproblem of finding an LCS of Xm-1 and Yn-1. many other subproblems share sub-subproblems.
+
+Let's define c[i,j] to be the length of an LCS of the sequences Xi and Yj. if either *i=0* or *j=0*, one of the sequences has length 0, and so the LCS has length 0. the optimal substructure of the LCS problem gives the recursive formula:
+
+             c[i,j] = 0                           if i=0 or j=0
+             c[i,j] = c[i-1,j-1]                  if i,j>0 and xi=yj
+             c[i,j] = max{c[i,j-1],c[i-1,j]}      if i,j>0 and xi!=yj
+
+- step 3: computing the length of LCS
+the procedure LCS-LENGTH takes two sequences X=<x1,x2,...,xm> and Y=<y1,y2,...,yn> as inputs. it stores the c[i,j] values in a table c[0..m, 0..n], and it computes the entries in the **row-major** oder. the procedure also maintains the table b[1..m, 1..n] to help construct an optimal solution. intuitively, b[i.j] points to the table entry corresponding to the optimal subproblem solution chosen when computing c[i,j]. the procedure returns the b and c tables; c[m,n] contains the length of an LCS of X and Y:
+
+         LCS-LENGTH(X,Y)
+         1   m = X.length
+         2   n=Y.length
+         3   let b[1..m, 1..n] and c[0..m,0..n] be new tables
+         4   for i=1 to m
+         5       c[i,0]=0
+         6   for j=0 to n
+         7       c[0,j]=0
+         8   for i=1 to m
+         9      for j=1 to n
+         10         if xi==yj
+         11             c[i,j]=c[i-1,j-1]+1
+         12             b[i,j]="<--"
+         13         elseif c[i-1,j]>=c[i,j-1]
+         14             c[i,j]=c[i-1,j]
+         15             b[i,j]="-->"  
+         16         else c[i,j]=c[i,j-1]
+         17             b[i,j]="<-->" 
+         18   return c and b
+
+step 4: constructing an LCS
+
+the b table returned by LCS-LENGTH enables us to quickly construct an LCS of X=<x1,x2,...,xm> and Y=<y1,y2,...,yn>. we simply begin at b[m,n] and trace through the table by following the arrows. whenever we encounter a "<--" in entry b[i,j], it implies that xi=yj is an element of the LCS that LCS-LENGTH found. with this method, we encounter the elements of this LCS in reverse order. the following prints out an LCS of X and Y in proper, forward order.
+
+          PRINT-LCS(b,X,i,j)
+          1 if i == 0 or j == 0
+          2      return
+          3 if b[i,j] == “<--”
+          4        PRINT-LCS(b,X,i-1,j-1)
+          5        print xi
+          6 elseif b[i,j] == “-->”
+          7        PRINT-LCS(b,X,i-1,j)
+          8 else   PRINT-LCS(b,X,i,j-1)      
+
+
+
 
 
 
