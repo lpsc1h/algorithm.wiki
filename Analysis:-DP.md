@@ -66,11 +66,11 @@ this approach has less overhead than the previous one.
       3  for i=1 to n
       4     q=-INF
       5      for j=1 to i
-      6         q=max(q,p[j]+r[i-j]_
+      6         q=max(q,p[j]+r[i-j])
       7      r[i]=q
       8  return r[n]
 
-      the complexity for both: O(n^2)
+      the complexity for both: O(n^2). note there will be two loops; the outer loop scan all the possible length; and the inner loop find the max revenue for that given length.
 
 an extended solution to print out the solution:
 
