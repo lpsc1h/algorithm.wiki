@@ -174,6 +174,8 @@ after **Build_Max_heap(A)**, the first element in the Heap is always Max; the co
         5. A[i]=temp
         6. Max/Min_Heapify(A,A[i])
 
+Both binary heaps and Fibonacci heaps are inefficient in how they support the operation SEARCH; it can take awhile to find an element with a given key. For this reason, operations such as DECREASE-KEY and DELETE that refer to a given element require a pointer to that element as part of their input.
+
 ### 3. SHIFT-UP
 
 ### 4. SHIFT-DOWN
