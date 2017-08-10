@@ -166,6 +166,14 @@ after **Build_Max_heap(A)**, the first element in the Heap is always Max; the co
 
 ### 2. DELETE
 
+        Heap_Delete(A,i)  // delete element indexed at "i" from heap A
+        1. if i/2==0    // i is the root
+        2.    A[i]=NIL
+        3. temp = A[heap.size]
+        4. heap.size=heap.size-1
+        5. A[i]=temp
+        6. Max/Min_Heapify(A,A[i])
+
 ### 3. SHIFT-UP
 
 ### 4. SHIFT-DOWN
