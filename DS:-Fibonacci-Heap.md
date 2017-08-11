@@ -132,13 +132,61 @@ the procedure CONSOLIDATE uses an aux array A[0...D(H.n)] to keep track of roots
           2   make y a child of x, incrementing x.degree
           3   y.mark=FALSE
 
+the potential shows the amortized cost is O(D(n)), which is in O(lgn).
 
+## Decreasing a key and deleting a node
+decreasing the key: O(1)
 
+delete the node: O(D(n))--> O(lgn)
 
+### Decreasing a key
+we assume removing a node from a linked list does not change any of the structural attributes in the removed node.
 
+          FIB-HEAP-DECREASE-KEY(H,x,k) //note: the node index is given 
+          1   if k>x.key
+          2      error: new key is greater than current key
+          3   x.key=k
+          4   y=x.p
+          5   if y!=NIL and x.key<y.key  //x has a parent
+          6       CUT(H,x,y)
+          7       CASCADING-CUT(H,y)
+          8   if x.key<H.min.key
+          9   H.min=x
 
+          line 5-9: if x is root or if x.key>=y.key, where y is x's parent, then no structural changes needed occur, since min-heap order has not been violated. if the above attribute has been violated, many changes may occur: CUT procedure 'cuts' the link between x and its parent y, making x a root.
 
+          CUT(H,x,y)
+          1  remove x from the child list of y, decrementing y.degree
+          2  add x to the root list of H
+          3  x.p=NIL
+          4  x.mark=FALSE
 
+          CASCADING-CUT(H,y)
+          1   z=y.p
+          2   if z!=NIL
+          3      if y.mark==FALSE
+          4          y.mark=TRUE
+          5      else CUT(H,y,z)
+          6           CASCADING-CUT(H,z)
+
+we use the *mark* attribute to obtain the desired time bounds. they record a little piece of history of each node. suppose the following events have happened to node x:
+- at some time, x was a root
+- then x was linked to (made the child of) another node
+- then two children of x were removed by cuts
+
+As soon as the second child has been lost, we cut x from its parent, making it a new root. the attribute x.mark is TRUE if steps 1 and 2 have occurred and one child of x has been cut. the CUT procedure clears x.mark in line 4, since it performs step 1.
+
+because x might be the second child cut from its parent y since the time that y was linked to another node. therefore, line 7 of FIB-HEAP-DECREASE-KEY attempt to perform a cascading-cut operation on y. If y is a
+root, then the test in line 2 of CASCADING-CUT causes the procedure to just return. If y is unmarked, the procedure marks it in line 4, since its first child has just been cut, and returns. If y is marked, however, it has just lost its second child; y is cut in line 5, and CASCADING-CUT calls itself recursively in line 6 on y’s parent z. The CASCADING-CUT procedure recurses its way up the tree until it finds either a root or an unmarked node.
+
+Once all the cascading cuts have occurred, lines 8–9 of FIB-HEAP-DECREASEKEY finish up by updating H.min if necessary. The only node whose key changed was the node x whose key decreased. Thus, the new minimum node is either the original minimum node or node x.
+
+### Deleting a node
+taking O(D(n)) time.
+
+        FIB-HEAP-DELETE(H,x)
+        1   FIB-HEAP-DECREASE-KEY(H,x,-INF)
+        2   FIB-HEAP-EXTRACT-MIN(H)
 
 
 
