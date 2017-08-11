@@ -94,6 +94,47 @@ this is a more complicated operation. the code here assumes for convenience that
       11      H.n=H.n-1
       12    return z
 
+FIB-HEAP-EXTRACT-MIN first makes a root out of each of the min node's children and removing the min node from the root list; it then consolidates the root list by linking roots of equal degree until at most one root remains of each degree.
+
+Consolidating the root list consists of repeatedly executing the following steps until every root in the root list has a distinct degree value:
+- find two roots x and y in the root list with the same degree, without loss of generality, let x.key<=y.key
+- Link y to x: remove y from the root list, and make y a child of x by calling the FIB-HEAP-LINK procedure (because Fib heap is essentially a min-heap ordered), which increments the attributes x.degree and clears the mark on y.
+
+the procedure CONSOLIDATE uses an aux array A[0...D(H.n)] to keep track of roots according to their degrees. the up bound of the degree D[] is O(lgn). if A[i]=y, then y is currently a root with y.degree=i.
+
+          CONSOLIDATE(H)
+          1  let A[0..D(H.n)] be a new array    // A[i] keeps track of root based on their degrees
+          2  for i=0 to D(H.n)
+          3       A[i]=NIL       //A[] is a node
+          4  for each node w in the root list of H
+          5      x=w
+          6      d=x.degree      //note: this will be used to make comparison with i in array A
+          7      while A[d]!=NIL // this means there is another node with the same degree as x (already found before x)
+          8         y=A[d]
+          9         if x.key > y.key
+          10            exchange x with y
+          11        FIB-HEAP-LINK(H,y,x)
+          12        A[d]=NIL    // note: now y is child of x, and x's degree is increased by 1, so A[d] is no longer valid
+          13        d=d+1       // check the next node next to w
+          14      A[d]=x        // y is now child of x, so x's degree is increased by 1
+          15  H.min=NIL
+          16  for i=0 to D(H.n)
+          17    if A[i]!=NIL
+          18       if H.min=NIL
+          19           create a root list for H containing just A[i]
+          20           H.min=A[i]
+          21       else insert A[i] into H's root list
+          22           if A[i].key < H.min.key
+          23               H.min=A[i]
+
+          FIB-HEAP-LINK(H,y,x)
+          1   remove y from the root list of H  // since y.key > x.key
+          2   make y a child of x, incrementing x.degree
+          3   y.mark=FALSE
+
+
+
+
 
 
 
