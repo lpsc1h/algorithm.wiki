@@ -1,0 +1,44 @@
+## Graph algorithm application
+Lots of problems formulated and solved in terms of graphs:
+- Shortest path problems
+- Network flow problems
+- Matching problems
+- 2-SAT problem
+- Graph coloring problem
+- Traveling Salesman Problem (TSP): still unsolved!
+- and many more...
+
+## Storing Graphs
+need to store both the set of nodes V and set of edges E:
+- V can be stored in an array
+- E must be stored in some other way --> use either adjacency matrix or adjacency list to store edges
+- if it is a weighted graph, the weights can be stored into a weight function *w*. 
+
+A graph is called a *sparse* graph if the edges E is much less than the vertices |V|^2; (imagine in the matrix representation, a lot of the elements are zeros); this apply both to directed and undirected graphs.
+
+want to support operations:
+- retrieving all edges incident to a particular node
+- testing if given two nodes are directly connected
+
+### Adjacency Matrix
+- an easy way to store connectivity information: checking if two nodes are directly connected in O(1) time
+- make an n x n matrix A: aij=1 if there is an edge from i to j; =0 otherwise
+- will take O(n^2) memory: only used when n is less than a few thousands and when the graph is dense
+
+### Adjacency List
+- each node has a list of outgoing edges from it: easy to iterate over edges incident to a certain node; the lists will have variable length; space usage: ø(E+V), the adjacency list representation of a graph G=(V,E) consists of an array Adj of |V|, one for each vertex in V; for each *u* belonging to V, the adjacency list Adj[u] constain all the vertices *v* that has an edge to *u*.
+
+the potential disadvantage of the adjacency list is it provides no quicker way to determine whether a given edge is present in the graph than to search for *v* in the adjacency list Adj[u].
+
+- to implement the adjacency list:
+
+        solution 1: using linked list: too much memory/time overhead; using dynamic allocated memory or pointers is bad.
+        solution 2: using an array of vectors: easier to code, no bad memory issues; but very slow.
+        solution 3: using arrays: assuming the total number of edges is know; very fast and memory efficient.
+
+ #### representing attributes
+- vertices: v.d  --> vertex has an attribute called *d*
+- edges: (u.v).f --> edge has an attribute called *f*
+
+
+
