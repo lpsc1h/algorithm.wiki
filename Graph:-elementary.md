@@ -9,17 +9,18 @@ Lots of problems formulated and solved in terms of graphs:
 - and many more...
 
 ## Storing Graphs
-need to store both the set of nodes V and set of edges E:
-- V can be stored in an array
-- E must be stored in some other way --> use either adjacency matrix or adjacency list to store edges
+A graph G(V,E) need to store both the set of nodes V and set of edges E; when we characterize a graph, we usually measure the input size in terms of number of vertices V and the number of edges E, total two parameters, not only one:
+- V can be stored in an array; it's represented by G.V
+- E must be stored in some other way --> use either adjacency matrix or adjacency list to store edges; it's represented by G.E
 - if it is a weighted graph, the weights can be stored into a weight function *w*. 
 
-A graph is called a *sparse* graph if the edges E is much less than the vertices |V|^2; (imagine in the matrix representation, a lot of the elements are zeros); this apply both to directed and undirected graphs.
+A graph is called a *sparse* graph if the edges E is much less than the vertices |V|^2; (imagine in the matrix representation, a lot of the elements are zeros); this apply both to directed and undirected graphs. most of the graphs we see will be sparse graph, and will be represented by adjacency list.
 
 want to support operations:
 - retrieving all edges incident to a particular node
 - testing if given two nodes are directly connected
 
+## Representing the graphs: adjacency matrix or adjacency list
 ### Adjacency Matrix
 - an easy way to store connectivity information: checking if two nodes are directly connected in O(1) time
 - make an n x n matrix A: aij=1 if there is an edge from i to j; =0 otherwise
