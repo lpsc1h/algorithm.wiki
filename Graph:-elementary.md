@@ -46,5 +46,55 @@ the potential disadvantage of the adjacency list is it provides no quicker way t
 
   the key concept here is: build a Queue to store all the elements encountered; the Queue is a FIFO.
 
+      BFS(Q,s)
+      1. initialize all the elements {v} except s (which is the root here) in graph G:
+        v.color=white
+        v.d=INF
+        v.pi=NIL
+      2. initialize s:
+        s.color=gray
+        s.d=0
+        s.pi=NIL
+      3. place s into a Queue
+        Q=0
+        ENQUEUE(Q,s)
+      4. starting BFS
+        while Q!=0
+           u=DEQUEUE(Q)
+           for all v belongs to adj(u)  //note: we use LinkedList representation here
+               v.color=GRAY
+               v.d=u.d+1
+               v.pi=u
+               ENQUEUE(Q,v)        //the Queue here is an FIFO
+            u.color=BLACK
 
+## DFS
+   one key here is: use STACK to store the vertex found along the searching, then we can do backward search by popping the elements form the STACK.
+   
+   another key here is, we will timestamp each node with two values; the first timestamp value time-stamps the first time this vertex is found; the second timestamp time-stamps when all its adjacency are found.
+ 
+      DFS(G)
+      1. initialize all the vertex:
+         u.color=white
+         u.pi=NIL
+      2. initialize the timestamp:
+         time=0
+      3. for each vertex u belongs G.V
+             if u.color == white
+                DFS-visit(G,u)
+
+      DFS-visit(G,u)
+      1. start changing the timestamp:
+         time=time+1
+         u.d=time
+         u.color=gray
+      2. start DFS:
+         for each v belongs to adj(u)
+            if v.color==white
+                  v.pi=u
+                  DFS-visit(G,v)
+      3. finishing the search on vertex u
+         u.color=black
+         time=time+1
+         u.f=time
 
