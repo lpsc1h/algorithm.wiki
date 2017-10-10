@@ -41,5 +41,10 @@ the potential disadvantage of the adjacency list is it provides no quicker way t
 - vertices: v.d  --> vertex has an attribute called *d*
 - edges: (u.v).f --> edge has an attribute called *f*
 
+## BFS
+  the path from S-->V found by BFS is a shortest path! (greedy algorithm results in an optimal result)
+
+  the key concept here is: build a Queue to store all the elements encountered; the Queue is a FIFO.
+
 
 
