@@ -24,7 +24,7 @@ at each step, we determine an edge (u,v) that we can add to A without violating 
             A= AU(u,v)
         return A
 
-### safe edge ###
+### safe edge
 some important concepts here:
 
 1. **cut**: a cut (S,V-S) of G is a partition of V into sets {S} and {V-S}
@@ -32,13 +32,13 @@ some important concepts here:
 3. **a cut respect set A**: if there is NO edge in A crosses cut (S,V-S), then we say that this cut respects a set A
 4. **light edge cross a cut**: an edge is a light edge crossing a cut when its weight is the minimum of any cut edge crossing the cut. there can be more than one light edge crossing such a cut.
 
-#### Theorem####
+#### Theorem
 Let A be a subset of E that is included in some minimum spanning tree for G, let (S,V-S) be any cut of G that **respects A**, and let (u,v) be a **light edge** crossing (S,V-S), then edge (u,v) is safe for A.
 
-## Kruskal and Prim's algorithm##
+## Kruskal and Prim's algorithm
 the above two algorithm each use a specific rule to determine a safe edge of Generic-MST.
 
-###Kruskal's Algorithm###
+### Kruskal's Algorithm
 in this algorithm, the set A is a forest whose vertices are those of the given path. the safe edge added to A is always a least-weight edge in the graph that connects two **distinct** components. eventually, once all the vertices are searched, A becomes a tree.
 
        MST-Kruskal(G,w)
@@ -54,7 +54,7 @@ in this algorithm, the set A is a forest whose vertices are those of the given p
                  
 
 
-###Prim's Algorithm###
+### Prim's Algorithm
 in this algorithm, the set A forms a single tree. the safe edge added to A is always a least-weight edge connecting the tree to a vertex not in the tree.
 
 
